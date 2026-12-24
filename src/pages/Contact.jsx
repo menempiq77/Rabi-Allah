@@ -1,10 +1,8 @@
-import { Mail, MapPin, Clock, Facebook, Instagram, ArrowRight, MessageCircle } from 'lucide-react'
+import { Mail, MapPin, Clock, ArrowRight } from 'lucide-react'
+import SocialLinks from '../components/SocialLinks'
 import SEO from '../components/SEO'
 import JsonLd from '../components/JsonLd'
-import { courses } from '../data/courses'
 import { asset } from '../lib/asset'
-import { localize } from '../lib/article'
-import { WHATSAPP_DISPLAY, whatsappUrl } from '../lib/whatsapp'
 import { useLang, useT } from '../i18n'
 
 export default function Contact() {
@@ -15,17 +13,15 @@ export default function Contact() {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
     name: t('contact.seoTitle'),
-    url: 'https://rabiallah.com/contact',
+    url: 'https://menempiq77.github.io/Rabi-Allah/contact',
     mainEntity: {
-      '@type': 'EducationalOrganization',
-      name: 'Rabi Allah Islamic Academy',
+      '@type': 'Organization',
+      name: 'Rabi Allah',
       email,
-      telephone: '+201158967213',
       contactPoint: {
         '@type': 'ContactPoint',
         email,
-        telephone: '+201158967213',
-        contactType: 'enrollment',
+          contactType: 'customer support',
         availableLanguage: ['English', 'Arabic'],
       },
     },
@@ -60,22 +56,6 @@ export default function Contact() {
             <div className="mt-8 space-y-6">
               <div className="flex items-start gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary-100">
-                  <MessageCircle className="h-6 w-6 text-primary-700" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-slate-900">{t('contact.whatsapp')}</h3>
-                  <a
-                    href={whatsappUrl(undefined, lang)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-slate-600 hover:text-primary-700"
-                  >
-                    {WHATSAPP_DISPLAY}
-                  </a>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary-100">
                   <Mail className="h-6 w-6 text-primary-700" />
                 </div>
                 <div>
@@ -106,35 +86,7 @@ export default function Contact() {
             </div>
             <div className="mt-10">
               <h3 className="font-semibold text-slate-900">{t('contact.followUs')}</h3>
-              <div className="mt-4 flex flex-wrap gap-4">
-                <a
-                  href="https://www.facebook.com/RabiAllah2"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#1877F2] px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
-                >
-                  <Facebook className="h-4 w-4" />
-                  {t('contact.facebook')}
-                </a>
-                <a
-                  href="https://www.instagram.com/rabiallah_1/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
-                >
-                  <Instagram className="h-4 w-4" />
-                  {t('contact.instagram')}
-                </a>
-                <a
-                  href={whatsappUrl(undefined, lang)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  {t('contact.messageWhatsApp')}
-                </a>
-              </div>
+              <SocialLinks className="mt-4" />
             </div>
             <div className="mt-10">
               <img
@@ -170,26 +122,6 @@ export default function Contact() {
                   />
                 </div>
               ))}
-              <div>
-                <label htmlFor="course" className="block text-sm font-medium text-slate-700">
-                  {t('contact.interestedCourse')}
-                </label>
-                <select
-                  name="course"
-                  id="course"
-                  className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-900 shadow-sm focus:border-primary-500 focus:ring-primary-500"
-                >
-                  <option value="">{t('contact.selectCourse')}</option>
-                  {courses.map((course) => {
-                    const content = localize(course, lang)
-                    return (
-                      <option key={course.slug} value={content.title}>
-                        {content.title}
-                      </option>
-                    )
-                  })}
-                </select>
-              </div>
               <div>
                 <label htmlFor="message" className="block text-sm font-medium text-slate-700">
                   {t('contact.message')}

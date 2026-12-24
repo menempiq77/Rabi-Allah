@@ -26,11 +26,11 @@ export default function Courses() {
           name: content.title,
           description: content.summary,
           provider: {
-            '@type': 'EducationalOrganization',
-            name: 'Rabi Allah Islamic Academy',
-            sameAs: 'https://rabiallah.com',
+            '@type': 'Organization',
+            name: 'Rabi Allah',
+            sameAs: 'https://menempiq77.github.io/Rabi-Allah',
           },
-          url: `https://rabiallah.com${lang === 'ar' ? '/ar' : ''}/courses/${course.slug}`,
+          url: `https://menempiq77.github.io/Rabi-Allah${lang === 'ar' ? '/ar' : ''}/courses/${course.slug}`,
         },
       }
     }),

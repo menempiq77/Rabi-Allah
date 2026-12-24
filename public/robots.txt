@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rabiallah.com/sitemap.xml
+Sitemap: https://menempiq77.github.io/Rabi-Allah/sitemap.xml

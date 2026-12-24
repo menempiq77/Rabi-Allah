@@ -23,5 +23,5 @@ are listed for provenance.
 | `public/images/iqra.jpg` | [File:Iqra.jpg](https://commons.wikimedia.org/wiki/File:Iqra.jpg) | Unknown | Public domain |
 
 Founder portrait (`public/images/founder.jpg`) and the article cover images in
-`public/images/articles/` are owned by Rabi Allah Islamic Academy and were taken
+`public/images/articles/` are owned by Rabi Allah and were taken
 from rabiallah.com.

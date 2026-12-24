@@ -11,7 +11,7 @@ export default {
   title: 'Are There Mistakes in the Qur’an? How to Answer That Question',
   metaTitle: 'Are There Mistakes in the Qur’an? (Evidence & Answer)',
   keywords:
-    'are there mistakes in the quran, contradictions in the quran, is the quran the word of god, proof quran is from allah, quran preserved unchanged, embryology in the quran',
+    'are there mistakes in the quran, contradictions in the quran, is the quran the word of god, proof quran is from allah, quran preserved unchanged, embryology in the quran, quran miracles, scientific miracles quran, is islam true, proof of islam, quran preservation',
   excerpt:
     'Someone asks: how do you know the Qur’an is the word of God and not something Muhammad wrote? It is an old accusation with a documented answer — built on the Prophet’s life before revelation, three open challenges, the absence of contradiction, and preservation.',
   blocks: [
@@ -144,7 +144,7 @@ export default {
     title: 'هل في القرآن أخطاء؟ كيف تجيب على هذا السؤال',
     metaTitle: 'هل يوجد خطأ أو تناقض في القرآن؟ الجواب والأدلة',
     keywords:
-      'هل في القرآن أخطاء, التناقض في القرآن, هل القرآن كلام الله, أدلة أن القرآن من عند الله, حفظ القرآن, الإعجاز العلمي في القرآن',
+      'هل في القرآن أخطاء, التناقض في القرآن, هل القرآن كلام الله, أدلة أن القرآن من عند الله, حفظ القرآن, الإعجاز العلمي في القرآن, إعجاز القرآن, هل الإسلام حق, أدلة الإسلام, حفظ القرآن من التحريف',
     category: 'العقيدة وأدلة الإسلام',
     excerpt:
       'سأل سائل: كيف تعلم أن القرآن كلام الله لا كلام محمد صلى الله عليه وسلم؟ شبهة قديمة لها جواب موثّق: سيرة النبي قبل الوحي، وثلاثة تحديات مفتوحة، وانعدام التناقض، وحفظ الكتاب.',

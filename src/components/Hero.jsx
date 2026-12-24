@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookOpen, Users, Heart, LogIn } from 'lucide-react'
+import { ArrowRight, BookOpen, Heart, Newspaper, Youtube } from 'lucide-react'
 import { asset } from '../lib/asset'
-import { LMS_URL } from '../lib/lms'
-import { whatsappUrl } from '../lib/whatsapp'
 import { localePath, useLang, useT } from '../i18n'
 
 const slides = [
@@ -14,8 +12,8 @@ const slides = [
 ]
 const highlights = [
   { icon: BookOpen, key: 'quranCentered' },
-  { icon: Users, key: 'allAges' },
-  { icon: Heart, key: 'holisticTarbiyah' },
+  { icon: Heart, key: 'psychology' },
+  { icon: Newspaper, key: 'stories' },
 ]
 
 export default function Hero() {
@@ -51,31 +49,22 @@ export default function Hero() {
         <p className="mt-5 max-w-xl text-lg text-primary-100 sm:text-xl">{t('hero.description')}</p>
         <div className="mt-9 flex flex-col gap-4 sm:flex-row">
           <Link
-            to={localePath(lang, '/courses')}
+            to={localePath(lang, '/articles')}
             className="btn-primary bg-white text-primary-900 hover:bg-primary-50"
           >
-            {t('hero.exploreCourses')}
+            {t('hero.readArticles')}
             <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
           <a
-            href={whatsappUrl(undefined, lang)}
+            href="https://www.youtube.com/@AllahuRabi"
             target="_blank"
             rel="noreferrer"
             className="btn-secondary border-white text-white hover:bg-white/10"
           >
-            {t('hero.applyWhatsApp')}
-          </a>
-          <a
-            href={LMS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-secondary border-gold-400 text-gold-200 hover:bg-gold-400/10"
-          >
-            <LogIn className="mr-2 h-4 w-4" />
-            {t('hero.login')}
+            <Youtube className="mr-2 h-4 w-4" />
+            {t('hero.watchYouTube')}
           </a>
         </div>
-        <p className="mt-3 text-sm text-primary-200">{t('hero.loginHint')}</p>
         <div className="mt-12 flex flex-wrap items-center gap-3">
           {highlights.map(({ icon: Icon, key }) => (
             <span

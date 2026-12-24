@@ -11,7 +11,7 @@ export default {
   title: 'Why We Ask “Guide Us to the Straight Path” in Every Single Prayer',
   metaTitle: 'Ihdina As-Sirat Al-Mustaqim: Meaning & Tafsir',
   keywords:
-    'ihdina as sirat al mustaqim meaning, guide us to the straight path tafsir, dua for guidance, surah al fatiha verse 6, ya muqallib al qulub, staying firm on the deen',
+    'ihdina as sirat al mustaqim meaning, guide us to the straight path tafsir, dua for guidance, surah al fatiha verse 6, ya muqallib al qulub, staying firm on the deen, ihdina sirat al mustaqim, straight path islam, dua for guidance islam',
   excerpt:
     'A Muslim asks Allah for guidance at least seventeen times a day. If we have already been guided to Islam, why keep asking? Because guidance is not only being shown the path — it is being kept on it, and hearts change.',
   blocks: [
@@ -125,7 +125,7 @@ export default {
     metaTitle: 'تفسير اهدنا الصراط المستقيم ومعناها',
     category: 'التفسير وعلوم القرآن',
     keywords:
-      'تفسير اهدنا الصراط المستقيم, معنى الصراط المستقيم, دعاء الهداية, يا مقلب القلوب ثبت قلبي على دينك, الثبات على الدين',
+      'تفسير اهدنا الصراط المستقيم, معنى الصراط المستقيم, دعاء الهداية, يا مقلب القلوب ثبت قلبي على دينك, الثبات على الدين, اهدنا الصراط المستقيم, الصراط المستقيم, دعاء الهداية والثبات',
     excerpt:
       'يسأل المسلم الهداية سبع عشرة مرة في يومه على الأقل. فإن كنا قد هُدينا إلى الإسلام، فلماذا نكرّر السؤال؟ لأن الهداية ليست دلالة على الطريق فحسب، بل تثبيتًا عليه، والقلوب تتغير.',
     blocks: [

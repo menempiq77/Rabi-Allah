@@ -1,6 +1,8 @@
 import { Target, Compass, Sparkles, User } from 'lucide-react'
 import SEO from '../components/SEO'
 import JsonLd from '../components/JsonLd'
+import SocialLinks from '../components/SocialLinks'
+import { socialUrls } from '../data/socialLinks'
 import { asset } from '../lib/asset'
 import { localePath, useLang, useT } from '../i18n'
 
@@ -11,11 +13,12 @@ export default function About() {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
     name: t('about.seoTitle'),
-    url: 'https://rabiallah.com/about',
+    url: 'https://menempiq77.github.io/Rabi-Allah/about',
     mainEntity: {
-      '@type': 'EducationalOrganization',
-      name: 'Rabi Allah Islamic Academy',
+      '@type': 'Organization',
+      name: 'Rabi Allah',
       description: t('about.missionText'),
+      sameAs: socialUrls,
     },
   }
   return (
@@ -125,40 +128,14 @@ export default function About() {
             </div>
           </div>
         </div>
-        <div className="relative mt-24 overflow-hidden rounded-3xl bg-primary-900 px-6 py-16 sm:px-10">
-          <div className="pattern-overlay animate-pattern-drift absolute inset-0 opacity-20" />
-          <div className="relative">
-            <div className="text-center text-white">
-              <p className="text-sm font-semibold uppercase tracking-wider text-gold-300">
-                {t('about.faculty')}
-              </p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-                {t('about.teachersTitle')}
-              </h2>
-              <p className="mx-auto mt-4 max-w-3xl text-lg text-primary-100">
-                {t('about.teachersDescription')}
-              </p>
-            </div>
-            <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {t('about.teachers').map((teacher) => (
-                <div
-                  key={teacher.name}
-                  className="rounded-2xl border border-white/15 bg-white/95 p-6 text-center shadow-lg"
-                >
-                  <div className="mx-auto h-32 w-32 overflow-hidden rounded-full ring-4 ring-gold-300/70">
-                    <img
-                      src={asset(teacher.image)}
-                      alt={t('about.teacherAlt', { subject: teacher.subject })}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <h3 className="mt-5 text-lg font-bold text-slate-900">{teacher.name}</h3>
-                  <p className="mt-1 text-sm font-semibold text-primary-700">{teacher.subject}</p>
-                  <p className="mt-3 text-sm text-slate-600">{teacher.bio}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+        <div className="mt-20 rounded-3xl bg-primary-50 p-8 text-center sm:p-12">
+          <h2 className="section-title">{lang === 'ar' ? 'تابع ربي الله في كل مكان' : 'Follow Rabi Allah Everywhere'}</h2>
+          <p className="section-subtitle mx-auto mt-3 max-w-2xl">
+            {lang === 'ar'
+              ? 'يوتيوب وإنستغرام وفيسبوك وتيك توك وإكس وبنترست وكورا وفليبورد — كل روابطنا في مكان واحد.'
+              : 'YouTube, Instagram, Facebook, TikTok, X, Pinterest, Quora and Flipboard — every Rabi Allah link in one place.'}
+          </p>
+          <SocialLinks className="mt-8 justify-center" />
         </div>
       </section>
     </>

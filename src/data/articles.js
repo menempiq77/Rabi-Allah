@@ -11,10 +11,49 @@ import {
 } from 'lucide-react'
 import { videoArticles } from './videoArticles'
 
+const writtenArticleKeywords = {
+  'wife-responsibilities-in-islam': {
+    en: 'wife responsibilities in islam, rights of husband in islam, marriage in islam, muslim family, quran 4 34, hadith wife paradise, islamic marriage advice',
+    ar: 'مسؤوليات الزوجة في الإسلام, حقوق الزوج في الإسلام, الزواج في الإسلام, الأسرة المسلمة, النساء 34',
+  },
+  'husband-responsibilities-in-islam': {
+    en: 'husband responsibilities in islam, rights of wife in islam, marriage in islam, nafaqah, best to his family hadith, muslim family, islamic marriage advice',
+    ar: 'مسؤوليات الزوج في الإسلام, حقوق الزوجة في الإسلام, الزواج في الإسلام, النفقة, خيركم خيركم لأهله',
+  },
+  'responsibilities-of-a-ruler-in-islam': {
+    en: 'ruler responsibilities islam, justice in islam, leadership in islam, shepherd hadith, quran 4 58, islamic governance',
+    ar: 'مسؤوليات الحاكم في الإسلام, العدل في الإسلام, القيادة في الإسلام, كلكم راع, النساء 58',
+  },
+  'the-dangers-of-ramadan': {
+    en: 'dangers of ramadan, ramadan mistakes, fasting in islam, ramadan spirituality, how to benefit from ramadan, ramadan reflection',
+    ar: 'قد يمرّ رمضان دون أن تشعر: مخاطر خفية احذرها, أخطاء رمضان, الصيام في الإسلام, روحانيات رمضان, كيف تستفيد من رمضان',
+  },
+  'hurricane-milton-islamic-reflection': {
+    en: 'hurricane islamic reflection, natural disasters islam, signs of allah, islamic news reflection, patience in calamity islam',
+    ar: 'إعصار ميلتون, الكوارث الطبيعية في الإسلام, آيات الله, تدبر أخبار العالم, الصبر على البلاء',
+  },
+  'seeking-refuge-with-allah': {
+    en: 'seeking refuge with allah, istiadha, protection from shaytan, dua for protection islam, quran refuge verses',
+    ar: 'الاستعاذة بالله, الحماية من الشيطان, دعاء الحفظ, آيات الاستعاذة',
+  },
+  'time-a-precious-asset-of-life': {
+    en: 'time management islam, value of time islam, surah al asr, self discipline islam, muslim productivity, wasting time islam',
+    ar: 'إدارة الوقت في الإسلام, قيمة الوقت, سورة العصر, الانضباط الذاتي في الإسلام, إضاعة الوقت',
+  },
+  'mercy-of-the-prophet-in-the-mosque': {
+    en: 'mercy of prophet muhammad, prophet kindness story, bedouin urinated mosque hadith, gentleness in islam, seerah stories',
+    ar: 'رحمة النبي محمد, قصة الأعرابي في المسجد, الرفق في الإسلام, قصص السيرة',
+  },
+  'the-power-of-dua': {
+    en: 'power of dua, dua in islam, best time for dua, dua for anxiety, allah answers dua, dua of yunus, tahajjud dua',
+    ar: 'قوة الدعاء, الدعاء في الإسلام, أفضل وقت للدعاء, دعاء القلق, استجابة الدعاء, دعاء يونس, دعاء التهجد',
+  },
+}
+
 const writtenArticles = [
   {
     slug: 'wife-responsibilities-in-islam',
-    title: 'The Wife’s Responsibilities to Her Family in Islam',
+    title: 'What Does Islam Really Ask of a Wife? Responsibilities With Mercy',
     date: '2025-01-26',
     icon: Heart,
     image: '/images/articles/wife-responsibilities-in-islam.webp',
@@ -61,7 +100,7 @@ const writtenArticles = [
   },
   {
     slug: 'husband-responsibilities-in-islam',
-    title: 'The Husband’s Responsibilities to His Family in Islam',
+    title: 'A Husband in Islam: Protector, Provider… and the Kindest at Home?',
     date: '2025-01-26',
     icon: Users,
     image: '/images/articles/husband-responsibilities-in-islam.jpg',
@@ -108,7 +147,7 @@ const writtenArticles = [
   },
   {
     slug: 'responsibilities-of-a-ruler-in-islam',
-    title: 'Responsibilities of a Ruler Towards Their People in Islam',
+    title: 'Every Leader Will Be Asked: A Ruler’s Responsibilities in Islam',
     date: '2025-01-26',
     icon: Scale,
     image: '/images/articles/responsibilities-of-a-ruler-in-islam.webp',
@@ -155,7 +194,7 @@ const writtenArticles = [
   },
   {
     slug: 'the-dangers-of-ramadan',
-    title: 'The Dangers of Ramadan',
+    title: 'Ramadan Can Pass You By: The Hidden Dangers to Avoid',
     date: '2025-01-25',
     icon: Moon,
     image: '/images/articles/the-dangers-of-ramadan.webp',
@@ -295,7 +334,7 @@ const writtenArticles = [
   },
   {
     slug: 'hurricane-milton-islamic-reflection',
-    title: 'Hurricane Milton and the Islamic Perspective: A Call to Reflection',
+    title: 'When the Storm Hits: Hurricane Milton Through Islamic Eyes',
     date: '2024-10-15',
     icon: CloudRain,
     image: '/images/articles/hurricane-milton-islamic-reflection.jpg',
@@ -371,7 +410,7 @@ const writtenArticles = [
   },
   {
     slug: 'seeking-refuge-with-allah',
-    title: 'The Importance of Seeking Refuge with Allah from the Cursed Shaytan',
+    title: 'Your Shield Against Shaytan: Seeking Refuge With Allah',
     date: '2024-10-15',
     icon: ShieldCheck,
     image: '/images/articles/seeking-refuge-with-allah.png',
@@ -466,7 +505,7 @@ const writtenArticles = [
   },
   {
     slug: 'time-a-precious-asset-of-life',
-    title: 'Time: A Precious Asset of Life',
+    title: 'Your Time Is Your Life: Islam on the Asset You Cannot Buy Back',
     date: '2024-08-15',
     icon: Clock,
     image: '/images/mosque-interior.jpg',
@@ -786,7 +825,7 @@ const writtenArticles = [
   },
   {
     slug: 'the-power-of-dua',
-    title: 'The Power of Dua: Unlocking the Blessings and Mercy of Allah SWT',
+    title: 'Dua Changes Everything: The Power of Calling on Allah',
     date: '2024-06-20',
     icon: Sparkles,
     image: '/images/articles/the-power-of-dua.jpg',
@@ -912,7 +951,7 @@ const writtenArticles = [
 
 const legacyArabicContent = {
   'wife-responsibilities-in-islam': {
-    title: 'مسؤوليات الزوجة تجاه أسرتها في الإسلام',
+    title: 'ماذا يطلب الإسلام من الزوجة حقًا؟ مسؤوليات برحمة',
     excerpt:
       'في الإسلام، تؤدي الزوجة دورًا أساسيًا في حفظ السلام والوئام والسلامة الروحية لأسرتها. وتسترشد مسؤولياتها بالقرآن والحديث، وتؤكد الإخلاص واللطف والتعاون في بناء أسرة قوية.',
     blocks: [
@@ -928,7 +967,7 @@ const legacyArabicContent = {
     ],
   },
   'husband-responsibilities-in-islam': {
-    title: 'مسؤوليات الزوج تجاه أسرته في الإسلام',
+    title: 'الزوج في الإسلام: حامٍ ومنفق… والألطف في بيته؟',
     excerpt:
       'يتحمل الزوج في الإسلام مسؤوليات كبيرة تجاه أسرته، تتركز على الرعاية والرحمة والقيادة. وتسترشد هذه الواجبات بالقرآن والحديث، بما يضمن حياة أسرية متوازنة ومتناغمة. وفيما يلي عرض منظم لهذه المسؤوليات.',
     blocks: [
@@ -944,7 +983,7 @@ const legacyArabicContent = {
     ],
   },
   'responsibilities-of-a-ruler-in-islam': {
-    title: 'مسؤوليات الحاكم تجاه شعبه في الإسلام',
+    title: 'كل قائد سيُسأل: مسؤوليات الحاكم في الإسلام',
     excerpt:
       'ترتكز مسؤوليات الحاكم في الإسلام تجاه شعبه على العدل والرحمة والمساءلة. ويُعد الحاكم راعيًا مؤتمنًا على رعاية رعيته، وضمان حقوقهم، وإقامة شرع الله سبحانه وتعالى.',
     blocks: [
@@ -960,7 +999,7 @@ const legacyArabicContent = {
     ],
   },
   'the-dangers-of-ramadan': {
-    title: 'مخاطر رمضان',
+    title: 'قد يمرّ رمضان دون أن تشعر: مخاطر خفية احذرها',
     excerpt:
       'صيام رمضان ليس مجرد فريضة دينية، بل هو رحلة لتطهير النفس والنمو الشخصي. فهو ينقي أرواحنا من الكراهية والأنانية، وينمي فينا فضائل المحبة والرحمة والصبر.',
     blocks: [
@@ -993,13 +1032,13 @@ const legacyArabicContent = {
       'بينما يرى بعض الناس مخاطر في الصيام، يكمن الخطر الحقيقي في إهماله. فبدون رمضان نخاطر بفقدان فوائده الروحية والجسدية والأخلاقية. تخيل عالمًا بلا هذا الشهر المبارك؛ عالمًا يعاني الجشع والبخل ورتابة العيش.',
       'يطهر الصيام الروح، ويقوي الجسد، ويشحذ العقل. إنه هبة إلهية تحول الأفراد والمجتمعات، وتمنح فرصة لا مثيل لها لإصلاح النفس.',
       'الجمال الحقيقي لرمضان',
-      'عندما نتأمل جيدًا، نجد أن مخاطر رمضان المزعومة ليست إلا أوهامًا. ففي الحقيقة، رمضان نظام بالغ الجمال يشجعنا على أن نصبح أفرادًا أفضل.',
+      'عندما نتأمل جيدًا، نجد أن قد يمرّ رمضان دون أن تشعر: مخاطر خفية احذرها المزعومة ليست إلا أوهامًا. ففي الحقيقة، رمضان نظام بالغ الجمال يشجعنا على أن نصبح أفرادًا أفضل.',
       'حين تفتح أبواب الجنة وتغلق أبواب النار، نتنافس على رحمة الله ومغفرته ورضاه. وهذا هو جوهر رمضان: زمن نسأل فيه الله أن يغفر ذنوبنا ويعيننا على تحويل أنفسنا إلى أناس أفضل وأكثر رحمة.',
       'فلنستقبل هذا الشهر المبارك بالشكر والعزيمة. نسأل الله أن يجعله مصدر بركات عظيمة لنا جميعًا. آمين.',
     ],
   },
   'hurricane-milton-islamic-reflection': {
-    title: 'إعصار ميلتون والمنظور الإسلامي: دعوة إلى التأمل',
+    title: 'حين تضرب العاصفة: إعصار ميلتون بعيون إسلامية',
     excerpt:
       'مقدمة: كارثة حديثة. في الآونة الأخيرة ضرب إعصار ميلتون ولاية فلوريدا، مخلفًا دمارًا واسعًا. فقد سببت الرياح التي تجاوزت سرعتها 120 ميلًا في الساعة فيضانات هائلة، ودمرت المنازل، وقطعت الكهرباء، وأودت مأساويًا بحياة 16 شخصًا.',
     blocks: [
@@ -1022,7 +1061,7 @@ const legacyArabicContent = {
     ],
   },
   'seeking-refuge-with-allah': {
-    title: 'أهمية الاستعاذة بالله من الشيطان الرجيم',
+    title: 'درعك ضد الشيطان: الاستعاذة بالله',
     excerpt:
       'تحمل عبارة «أعوذ بالله من الشيطان الرجيم» معنى عميقًا؛ فهي تعبر عن طلبنا الحماية من الشيطان الذي يسعى باستمرار إلى إضلالنا ومنعنا من فعل الخير. وهدف الشيطان أن يشتتنا، ولا سيما حين ننشغل بالأعمال الصالحة.',
     blocks: [
@@ -1050,7 +1089,7 @@ const legacyArabicContent = {
     ],
   },
   'time-a-precious-asset-of-life': {
-    title: 'الوقت: ثروة ثمينة في الحياة',
+    title: 'وقتك هو حياتك: الإسلام والثروة التي لا تُشترى',
     excerpt:
       'الوقت جوهر حياتنا. فإذا لم نستثمره في الخير، خاطرنا بإضاعته أو استعماله فيما يضر. وإذا لم نتكلم بالكلام الطيب فقد ننتهي إلى النميمة أو الغيبة؛ لذلك من الضروري أن نستعمل وقتنا في الأعمال الصالحة والقول الصادق.',
     blocks: [
@@ -1137,7 +1176,7 @@ const legacyArabicContent = {
     ],
   },
   'the-power-of-dua': {
-    title: 'قوة الدعاء: مفتاح بركات الله ورحمته',
+    title: 'الدعاء يغيّر كل شيء: قوة مناجاة الله',
     excerpt:
       'إن الدعاء من أعظم العبادات التي تظهر إخلاصك وتواضعك وصدقك مع الله سبحانه وتعالى. وهو وسيلة قوية ننال بها بركات الله وندفع بها البلاء والشر.',
     blocks: [
@@ -1175,8 +1214,10 @@ const legacyArabicContent = {
 
 const localizedWrittenArticles = writtenArticles.map((article) => ({
   ...article,
+  keywords: writtenArticleKeywords[article.slug]?.en,
   ar: {
     ...legacyArabicContent[article.slug],
+    keywords: writtenArticleKeywords[article.slug]?.ar,
     blocks: article.blocks.map((block, index) => ({
       ...block,
       text: legacyArabicContent[article.slug].blocks[index],

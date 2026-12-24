@@ -3,12 +3,9 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import About from './pages/About'
-import Courses from './pages/Courses'
-import CourseDetail from './pages/CourseDetail'
 import Articles from './pages/Articles'
 import ArticleDetail from './pages/ArticleDetail'
 import Contact from './pages/Contact'
-import WhatsAppFloat from './components/WhatsAppFloat'
 import { LanguageProvider } from './i18n'
 
 function LocalizedSite({ lang }) {
@@ -20,15 +17,12 @@ function LocalizedSite({ lang }) {
           <Routes>
             <Route index element={<Home />} />
             <Route path="about" element={<About />} />
-            <Route path="courses" element={<Courses />} />
-            <Route path="courses/:slug" element={<CourseDetail />} />
             <Route path="articles" element={<Articles />} />
             <Route path="articles/:slug" element={<ArticleDetail />} />
             <Route path="contact" element={<Contact />} />
           </Routes>
         </main>
         <Footer />
-        <WhatsAppFloat />
       </div>
     </LanguageProvider>
   )

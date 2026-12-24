@@ -11,7 +11,7 @@ export default {
   title: 'Bismillah Ar-Rahman Ar-Raheem: The Meaning That Changes How You Live',
   metaTitle: 'Bismillah Ar-Rahman Ar-Raheem Meaning (Full Tafsir)',
   keywords:
-    'bismillah ar rahman ar raheem meaning, tafsir of bismillah, ar rahman ar raheem difference, meaning of ar raheem, mercy of allah, surah al fatiha tafsir',
+    'bismillah ar rahman ar raheem meaning, tafsir of bismillah, ar rahman ar raheem difference, meaning of ar raheem, mercy of allah, surah al fatiha tafsir, bismillah meaning, surah fatiha tafsir, ar rahman ar raheem',
   excerpt:
     'Muslims say Bismillah Ar-Rahman Ar-Raheem dozens of times a day — but few pause on why Allah names two kinds of mercy in a single breath. Ar-Rahman is the mercy that covers all creation; Ar-Raheem is the mercy reserved for the believers, in this life and on the Day of Judgement.',
   blocks: [
@@ -125,7 +125,7 @@ export default {
     metaTitle: 'معنى بسم الله الرحمن الرحيم – تفسير كامل',
     category: 'التفسير وعلوم القرآن',
     keywords:
-      'معنى بسم الله الرحمن الرحيم, تفسير بسم الله, الفرق بين الرحمن والرحيم, معنى الرحيم, رحمة الله, تفسير سورة الفاتحة',
+      'معنى بسم الله الرحمن الرحيم, تفسير بسم الله, الفرق بين الرحمن والرحيم, معنى الرحيم, رحمة الله, تفسير سورة الفاتحة, معنى بسم الله, تفسير الفاتحة, الرحمن الرحيم',
     excerpt:
       'نقول «بسم الله الرحمن الرحيم» عشرات المرات كل يوم، لكن قليلًا ما نتوقف عند سرّ ذكر الرحمة باسمين مختلفين في ثلاث كلمات. الرحمن رحمة تشمل الخلق كلهم، والرحيم رحمة خاصة بالمؤمنين في الدنيا ويوم القيامة.',
     blocks: [

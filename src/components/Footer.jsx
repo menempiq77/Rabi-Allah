@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
-import { Facebook, Instagram, Mail, MapPin, Clock, MessageCircle } from 'lucide-react'
+import { Mail, MapPin, Clock } from 'lucide-react'
+import SocialLinks from './SocialLinks'
 import { asset } from '../lib/asset'
-import { WHATSAPP_DISPLAY, whatsappUrl } from '../lib/whatsapp'
 import { localePath, useLang, useT } from '../i18n'
 
 export default function Footer() {
@@ -10,7 +10,6 @@ export default function Footer() {
   const links = [
     ['home', '/'],
     ['about', '/about'],
-    ['courses', '/courses'],
     ['articles', '/articles'],
     ['contact', '/contact'],
   ]
@@ -27,30 +26,12 @@ export default function Footer() {
                 className="h-8 w-auto"
               />
               <h3 className="text-lg font-serif font-bold text-slate-900">
-                {t('footer.academyName')}
+                {t('footer.siteName')}
               </h3>
             </div>
             <p className="mt-2 text-sm text-slate-600">{t('footer.tagline')}</p>
-            <div className="mt-4 flex gap-4">
-              <a
-                href="https://www.facebook.com/RabiAllah2"
-                target="_blank"
-                rel="noreferrer"
-                aria-label={t('footer.facebook')}
-                className="text-slate-400 hover:text-primary-700"
-              >
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a
-                href="https://www.instagram.com/rabiallah_1/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label={t('footer.instagram')}
-                className="text-slate-400 hover:text-primary-700"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
-            </div>
+            <h4 className="mt-5 text-sm font-semibold uppercase tracking-wider text-slate-900">{t('footer.followUs')}</h4>
+            <SocialLinks className="mt-3" />
           </div>
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-wider text-slate-900">
@@ -78,17 +59,6 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <Clock className="h-5 w-5 shrink-0 text-primary-700" />
                 <span>{t('footer.availability')}</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <MessageCircle className="h-5 w-5 shrink-0 text-primary-700" />
-                <a
-                  href={whatsappUrl(undefined, lang)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-primary-700"
-                >
-                  {WHATSAPP_DISPLAY}
-                </a>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="h-5 w-5 shrink-0 text-primary-700" />

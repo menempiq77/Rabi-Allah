@@ -1,15 +1,12 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { LogIn, Menu, X } from 'lucide-react'
+import { Menu, X, Youtube } from 'lucide-react'
 import { asset } from '../lib/asset'
-import { LMS_URL } from '../lib/lms'
-import { whatsappUrl } from '../lib/whatsapp'
 import { localePath, useLang, useT } from '../i18n'
 
 const navLinks = [
   { key: 'home', path: '/' },
   { key: 'about', path: '/about' },
-  { key: 'courses', path: '/courses' },
   { key: 'articles', path: '/articles' },
   { key: 'contact', path: '/contact' },
 ]
@@ -35,7 +32,7 @@ export default function Navbar() {
               }}
             />
             <span className="whitespace-nowrap text-xl font-serif font-bold text-slate-900">
-              {t('nav.academyName')}
+              {t('nav.siteName')}
             </span>
           </Link>
           <div className="hidden md:flex md:items-center md:gap-8">
@@ -58,21 +55,13 @@ export default function Navbar() {
               {t(lang === 'ar' ? 'nav.switchToEnglish' : 'nav.switchToArabic')}
             </Link>
             <a
-              href={LMS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 transition hover:text-primary-700"
-            >
-              <LogIn className="h-4 w-4" />
-              {t('nav.login')}
-            </a>
-            <a
-              href={whatsappUrl(undefined, lang)}
+              href="https://www.youtube.com/@AllahuRabi"
               target="_blank"
               rel="noreferrer"
               className="btn-primary"
             >
-              {t('nav.applyWhatsApp')}
+              <Youtube className="mr-2 h-4 w-4" />
+              {t('nav.watchYouTube')}
             </a>
           </div>
           <button
@@ -108,23 +97,13 @@ export default function Navbar() {
               {t(lang === 'ar' ? 'nav.switchToEnglish' : 'nav.switchToArabic')}
             </Link>
             <a
-              href={LMS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setIsOpen(false)}
-              className="mt-4 flex items-center justify-center gap-2 rounded-md border border-primary-700 px-3 py-2 text-base font-medium text-primary-700 hover:bg-primary-50"
-            >
-              <LogIn className="h-4 w-4" />
-              {t('nav.login')}
-            </a>
-            <a
-              href={whatsappUrl(undefined, lang)}
+              href="https://www.youtube.com/@AllahuRabi"
               target="_blank"
               rel="noreferrer"
-              onClick={() => setIsOpen(false)}
-              className="mt-2 block rounded-md bg-primary-700 px-3 py-2 text-center text-base font-medium text-white hover:bg-primary-800"
+              className="btn-primary"
             >
-              {t('nav.applyWhatsApp')}
+              <Youtube className="mr-2 h-4 w-4" />
+              {t('nav.watchYouTube')}
             </a>
           </div>
         </div>

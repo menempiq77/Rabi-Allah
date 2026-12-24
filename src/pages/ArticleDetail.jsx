@@ -8,7 +8,7 @@ import { localizeArticle } from '../lib/article'
 import { localePath, useLang, useT } from '../i18n'
 
 function absoluteUrl(path) {
-  return /^(https?:)?\/\//.test(path) ? path : `https://rabiallah.com${path}`
+  return /^(https?:)?\/\//.test(path) ? path : `https://menempiq77.github.io/Rabi-Allah${path}`
 }
 function durationToIso8601(seconds) {
   if (!seconds) return undefined
@@ -52,6 +52,9 @@ export default function ArticleDetail() {
     : null
   const image = article.image ? absoluteUrl(article.image) : undefined
   const currentPath = localePath(lang, path)
+  const relatedArticles = articles
+    .filter((item) => item.slug !== article.slug && (!isArabic || item.ar))
+    .slice(0, 3)
   const alternates = hasArabic
     ? [
         { hrefLang: 'en', path },
@@ -66,19 +69,19 @@ export default function ArticleDetail() {
     description: content.excerpt,
     keywords: content.keywords,
     image,
-    url: `https://rabiallah.com${currentPath}`,
+    url: `https://menempiq77.github.io/Rabi-Allah${currentPath}`,
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://rabiallah.com${currentPath}`,
-      url: `https://rabiallah.com${currentPath}`,
+      '@id': `https://menempiq77.github.io/Rabi-Allah${currentPath}`,
+      url: `https://menempiq77.github.io/Rabi-Allah${currentPath}`,
     },
     datePublished: article.date,
     inLanguage: lang,
-    author: { '@type': 'Organization', name: 'Rabi Allah Islamic Academy' },
+    author: { '@type': 'Organization', name: 'Rabi Allah' },
     publisher: {
-      '@type': 'EducationalOrganization',
-      name: 'Rabi Allah Islamic Academy',
-      logo: 'https://rabiallah.com/images/logo.svg',
+      '@type': 'Organization',
+      name: 'Rabi Allah',
+      logo: 'https://menempiq77.github.io/Rabi-Allah/images/logo.png',
     },
   }
   const videoSchema = article.video
@@ -125,7 +128,7 @@ export default function ArticleDetail() {
       <div className="relative h-72 overflow-hidden sm:h-96">
         <img
           src={asset(article.image)}
-          alt={content.title}
+          alt={`${content.title} — Rabi Allah Islamic article`}
           className="h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-primary-950/95 via-primary-900/80 to-primary-900/40" />
@@ -223,6 +226,28 @@ export default function ArticleDetail() {
               ))}
             </div>
           </section>
+        )}
+        {relatedArticles.length > 0 && (
+          <nav aria-label={isArabic ? 'مقالات ذات صلة' : 'Related Islamic articles'} className="mt-14 border-t border-slate-200 pt-10">
+            <h2 className="text-2xl font-bold text-slate-900">
+              {isArabic ? 'اقرأ أيضًا: مقالات إسلامية ذات صلة' : 'Read Also: Related Islamic Articles'}
+            </h2>
+            <ul className="mt-5 space-y-3">
+              {relatedArticles.map((item) => {
+                const related = localizeArticle(item, lang)
+                return (
+                  <li key={item.slug}>
+                    <Link
+                      to={localePath(lang, `/articles/${item.slug}`)}
+                      className="font-semibold text-primary-700 hover:underline"
+                    >
+                      {related.title}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
         )}
         <div className="mt-12 border-t border-slate-200 pt-8">
           <Link to={localePath(lang, '/articles')} className="btn-secondary">

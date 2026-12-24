@@ -1,18 +1,16 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { createServer } from 'vite'
 
-const siteUrl = 'https://rabiallah.com'
+const siteUrl = 'https://menempiq77.github.io/Rabi-Allah'
 const vite = await createServer({
   server: { middlewareMode: true },
   appType: 'custom',
 })
 const { articles } = await vite.ssrLoadModule('/src/data/articles.js')
-const { courses } = await vite.ssrLoadModule('/src/data/courses.js')
 await vite.close()
 const pairedPaths = [
   ['/', '/ar'],
   ['/about', '/ar/about'],
-  ['/courses', '/ar/courses'],
   ['/articles', '/ar/articles'],
   ['/contact', '/ar/contact'],
 ]
@@ -20,15 +18,6 @@ const urls = pairedPaths.flatMap(([englishPath, arabicPath]) => [
   { path: englishPath, alternates: [['en', englishPath], ['ar', arabicPath]] },
   { path: arabicPath, alternates: [['en', englishPath], ['ar', arabicPath]] },
 ])
-
-for (const { slug } of courses) {
-  const englishPath = `/courses/${slug}`
-  const arabicPath = `/ar/courses/${slug}`
-  urls.push(
-    { path: englishPath, alternates: [['en', englishPath], ['ar', arabicPath]] },
-    { path: arabicPath, alternates: [['en', englishPath], ['ar', arabicPath]] },
-  )
-}
 
 for (const article of articles) {
   const englishPath = `/articles/${article.slug}`

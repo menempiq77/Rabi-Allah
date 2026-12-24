@@ -16,7 +16,7 @@ export default function Articles() {
     '@context': 'https://schema.org',
     '@type': 'Blog',
     name: t('articles.blogName'),
-    url: `https://rabiallah.com${localePath(lang, '/articles')}`,
+    url: `https://menempiq77.github.io/Rabi-Allah${localePath(lang, '/articles')}`,
     blogPost: listedArticles.map((article) => {
       const content = localizeArticle(article, lang)
       return {
@@ -26,14 +26,14 @@ export default function Articles() {
         image: content.image
           ? /^(https?:)?\/\//.test(content.image)
             ? content.image
-            : `https://rabiallah.com${content.image}`
+            : `https://menempiq77.github.io/Rabi-Allah${content.image}`
           : undefined,
         inLanguage: lang,
-        url: `https://rabiallah.com${localePath(lang, `/articles/${article.slug}`)}`,
-        author: { '@type': 'Organization', name: 'Rabi Allah Islamic Academy' },
+        url: `https://menempiq77.github.io/Rabi-Allah${localePath(lang, `/articles/${article.slug}`)}`,
+        author: { '@type': 'Organization', name: 'Rabi Allah' },
         publisher: {
-          '@type': 'EducationalOrganization',
-          name: 'Rabi Allah Islamic Academy',
+          '@type': 'Organization',
+          name: 'Rabi Allah',
         },
       }
     }),

@@ -35,18 +35,18 @@ export default function CourseDetail() {
     name: content.title,
     description: content.description,
     provider: {
-      '@type': 'EducationalOrganization',
-      name: 'Rabi Allah Islamic Academy',
-      sameAs: 'https://rabiallah.com',
+      '@type': 'Organization',
+      name: 'Rabi Allah',
+      sameAs: 'https://menempiq77.github.io/Rabi-Allah',
     },
-    url: `https://rabiallah.com${localePath(lang, route)}`,
+    url: `https://menempiq77.github.io/Rabi-Allah${localePath(lang, route)}`,
     coursePrerequisites: t('courseDetail.prerequisites'),
     educationalLevel: t('courseDetail.level'),
   }
   return (
     <>
       <SEO
-        title={`${content.title} | Rabi Allah Islamic Academy`}
+        title={`${content.title} | Rabi Allah`}
         description={content.description}
         keywords={t('courseDetail.seoKeywords')}
         path={route}

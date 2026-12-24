@@ -8,10 +8,10 @@ export default {
   video: 'QksVyuUorcg',
   videoDuration: 785,
   image: 'https://i.ytimg.com/vi/QksVyuUorcg/maxresdefault.jpg',
-  title: 'Alif Lam Meem: Why the Qur’an Opens 29 Chapters With Loose Letters',
+  title: 'Alif Lam Meem… Why Does the Qur’an Start With Loose Letters?',
   metaTitle: 'Alif Lam Meem Meaning: The Disjointed Letters Explained',
   keywords:
-    'alif lam meem meaning, disjointed letters of the quran, huruf muqatta at, why does surah baqarah start with alif lam meem, quran challenge to produce a surah, miracle of the quran',
+    'alif lam meem meaning, disjointed letters of the quran, huruf muqatta at, why does surah baqarah start with alif lam meem, quran challenge to produce a surah, miracle of the quran, huruf muqattaat meaning, surah al baqarah alif lam meem, quran letters meaning',
   excerpt:
     'Twenty-nine chapters of the Qur’an open with letters recited one by one — Alif Lām Mīm, Yā Sīn, Ṭā Hā. Scholars agree their exact meaning is known only to Allah, but their purpose is stated in the Qur’an itself: a challenge no one has ever met.',
   blocks: [
@@ -126,7 +126,7 @@ export default {
     title: 'ألف لام ميم: لماذا تفتتح ٢٩ سورة بحروف مقطعة؟',
     metaTitle: 'معنى ألف لام ميم والحروف المقطعة في القرآن',
     keywords:
-      'معنى ألف لام ميم, الحروف المقطعة في القرآن, أسرار فواتح السور, تحدي القرآن أن يأتوا بسورة, إعجاز القرآن',
+      'معنى ألف لام ميم, الحروف المقطعة في القرآن, أسرار فواتح السور, تحدي القرآن أن يأتوا بسورة, إعجاز القرآن, الحروف المقطعة معناها, ألف لام ميم البقرة, فواتح السور',
     category: 'التفسير وعلوم القرآن',
     excerpt:
       'تفتتح تسع وعشرون سورة بحروف تُقرأ حرفًا حرفًا: ألف لام ميم، يس، طه. واتفق العلماء أن حقيقة معناها عند الله، لكن الحكمة منها بيّنها القرآن: تحدٍّ لم يستطعه أحد.',

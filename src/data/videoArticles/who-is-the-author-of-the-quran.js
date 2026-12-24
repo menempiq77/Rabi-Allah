@@ -8,10 +8,10 @@ export default {
   video: 'BayFiYl5ZSk',
   videoDuration: 532,
   image: 'https://i.ytimg.com/vi/BayFiYl5ZSk/maxresdefault.jpg',
-  title: 'Who Is the Author of the Qur’an? The Evidence Inside the Book',
+  title: 'Who Wrote the Qur’an? The Evidence Hiding Inside It',
   metaTitle: 'Who Wrote the Qur’an? Evidence It Is Not Muhammad’s Words',
   keywords:
-    'who wrote the quran, is the quran muhammad words, author of the quran, how many times is muhammad mentioned in the quran, quran not the words of satan, proof of the quran',
+    'who wrote the quran, is the quran muhammad words, author of the quran, how many times is muhammad mentioned in the quran, quran not the words of satan, proof of the quran, who wrote the quran, quran author evidence, is quran word of god',
   excerpt:
     'If a man had written the Qur’an, he would appear in it. Instead Musa is named 136 times and Muhammad four; there is a chapter named after Maryam and none after his mother, wife or daughter — and it criticises him openly.',
   blocks: [
@@ -140,7 +140,7 @@ export default {
     title: 'من هو مؤلف القرآن؟ الدليل داخل الكتاب نفسه',
     metaTitle: 'من كتب القرآن؟ أدلة أنه ليس كلام محمد صلى الله عليه وسلم',
     keywords:
-      'من كتب القرآن, هل القرآن كلام محمد, مؤلف القرآن, كم مرة ذُكر محمد في القرآن, هل القرآن كلام الشيطان, أدلة صدق القرآن',
+      'من كتب القرآن, هل القرآن كلام محمد, مؤلف القرآن, كم مرة ذُكر محمد في القرآن, هل القرآن كلام الشيطان, أدلة صدق القرآن, من كتب القرآن, مؤلف القرآن, هل القرآن كلام الله',
     category: 'العقيدة وأدلة الإسلام',
     excerpt:
       'لو ألّف رجل القرآن لظهر فيه؛ فإذا موسى مذكور ١٣٦ مرة ومحمد أربع مرات، وفيه سورة باسم مريم ولا سورة باسم أمه أو زوجه أو ابنته، بل فيه عتاب له.',

@@ -11,7 +11,7 @@ export default {
   title: 'Maliki Yawm ad-Din: The Arrogant Man Whose Garden Was Destroyed',
   metaTitle: 'Maliki Yawm ad-Din Meaning (Tafsir of Al-Fatihah 1:4)',
   keywords:
-    'maliki yawm ad din meaning, owner of the day of judgement tafsir, surah al fatiha verse 4, story of the two men and the garden, day of judgement in islam, accountability in islam',
+    'maliki yawm ad din meaning, owner of the day of judgement tafsir, surah al fatiha verse 4, story of the two men and the garden, day of judgement in islam, accountability in islam, maliki yawm ad din, day of judgement islam, surah fatiha tafsir',
   excerpt:
     '“Owner of the Day of Judgement.” Four words that decide how you treat your wealth, your position and your time. The Qur’an illustrates them with a man who owned a garden and thought it would last forever.',
   blocks: [
@@ -120,7 +120,7 @@ export default {
     metaTitle: 'تفسير مالك يوم الدين ومعناها',
     category: 'التفسير وعلوم القرآن',
     keywords:
-      'تفسير مالك يوم الدين, معنى مالك يوم الدين, تفسير سورة الفاتحة, قصة صاحب الجنتين, يوم القيامة في الإسلام, الحساب والجزاء',
+      'تفسير مالك يوم الدين, معنى مالك يوم الدين, تفسير سورة الفاتحة, قصة صاحب الجنتين, يوم القيامة في الإسلام, الحساب والجزاء, مالك يوم الدين, يوم القيامة, تفسير الفاتحة',
     excerpt:
       '«مالك يوم الدين» أربع كلمات تحدد نظرتك إلى مالك ومنصبك ووقتك. وقد صوّرها القرآن برجل ملك بستانًا فظنّ أنه لن يبيد.',
     blocks: [

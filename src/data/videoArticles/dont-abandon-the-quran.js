@@ -8,10 +8,10 @@ export default {
   video: 'h-8ssWJlU94',
   videoDuration: 395,
   image: 'https://i.ytimg.com/vi/h-8ssWJlU94/maxresdefault.jpg',
-  title: 'The Unopened Letters: What It Means to Abandon the Qur’an',
+  title: 'Letters Never Opened: Are You Abandoning the Qur’an?',
   metaTitle: 'Don’t Abandon the Qur’an: The Story of the Unopened Letters',
   keywords:
-    'abandoning the quran, my people took this quran as a thing abandoned, hajr al quran, reciting without understanding, how to understand the quran, ramadan quran reflection',
+    'abandoning the quran, my people took this quran as a thing abandoned, hajr al quran, reciting without understanding, how to understand the quran, ramadan quran reflection, how to read quran daily, quran reflection tadabbur, benefits of reading quran',
   excerpt:
     'A father sent his family letters full of money and advice for years. They kissed the envelopes, dusted the box they kept them in — and never opened one. Then he came home and found out what that cost them.',
   blocks: [
@@ -134,7 +134,7 @@ export default {
     title: 'رسائل لم تُفتح: ما معنى هجر القرآن؟',
     metaTitle: 'لا تهجروا القرآن – قصة الرسائل التي لم تُفتح',
     keywords:
-      'هجر القرآن, يا رب إن قومي اتخذوا هذا القرآن مهجورا, القراءة بلا فهم, كيف أفهم القرآن, تدبر القرآن, رمضان شهر القرآن',
+      'هجر القرآن, يا رب إن قومي اتخذوا هذا القرآن مهجورا, القراءة بلا فهم, كيف أفهم القرآن, تدبر القرآن, رمضان شهر القرآن, كيف أقرأ القرآن كل يوم, تدبر القرآن, فضل قراءة القرآن, هجر القرآن',
     category: 'العمل بالقرآن',
     excerpt:
       'أب أرسل إلى أهله سنين رسائل فيها المال والنصيحة، فقبّلوا الأظرف ونفضوا الغبار عن صندوقها، ولم يفتحوا واحدة. ثم عاد فرأى ما كلّفهم ذلك.',

@@ -1,2 +1,2 @@
-// Students, teachers and parents log in on the academy's LMS, not on this site.
-export const LMS_URL = 'https://osteps.com/'
+// Legacy file, not used by the Rabi Allah articles website.
+export const LMS_URL = ''

@@ -3,7 +3,8 @@ import SocialLinks from '../components/SocialLinks'
 import SEO from '../components/SEO'
 import JsonLd from '../components/JsonLd'
 import { asset } from '../lib/asset'
-import { useLang, useT } from '../i18n'
+import { localePath, useLang, useT } from '../i18n'
+import { pageUrl } from '../lib/site'
 
 export default function Contact() {
   const lang = useLang()
@@ -13,7 +14,7 @@ export default function Contact() {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
     name: t('contact.seoTitle'),
-    url: 'https://menempiq77.github.io/Rabi-Allah/contact',
+    url: pageUrl(localePath(lang, '/contact')),
     mainEntity: {
       '@type': 'Organization',
       name: 'Rabi Allah',
@@ -34,10 +35,6 @@ export default function Contact() {
         keywords={t('contact.seoKeywords')}
         path="/contact"
         lang={lang}
-        alternates={[
-          { hrefLang: 'en', path: '/contact' },
-          { hrefLang: 'ar', path: '/ar/contact' },
-        ]}
       />
       <JsonLd data={contactData} />
       <div className="bg-primary-900 py-20 text-center text-white">
@@ -92,6 +89,7 @@ export default function Contact() {
               <img
                 src={asset('/images/contact-arches.jpg')}
                 alt={t('contact.imageAlt')}
+                loading="lazy"
                 className="aspect-[16/9] w-full rounded-2xl object-cover shadow-lg"
               />
             </div>

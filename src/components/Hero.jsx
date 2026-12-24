@@ -33,6 +33,8 @@ export default function Hero() {
             key={image}
             src={asset(image)}
             alt={t(`hero.slideCaptions.${index}`)}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            decoding="async"
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${index === active ? 'animate-kenburns opacity-100' : 'opacity-0'}`}
           />
         ))}

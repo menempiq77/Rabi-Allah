@@ -9,6 +9,7 @@ import { articles } from '../data/articles'
 import { asset } from '../lib/asset'
 import { localizeArticle } from '../lib/article'
 import { localePath, useLang, useT } from '../i18n'
+import { imageUrl, pageUrl } from '../lib/site'
 
 export default function Home() {
   const lang = useLang()
@@ -19,8 +20,8 @@ export default function Home() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Rabi Allah',
-    url: 'https://menempiq77.github.io/Rabi-Allah',
-    logo: 'https://menempiq77.github.io/Rabi-Allah/images/logo.png',
+    url: pageUrl('/'),
+    logo: imageUrl('/images/logo.png'),
     description: t('home.seoDescription'),
     sameAs: socialUrls,
   }
@@ -28,7 +29,7 @@ export default function Home() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'Rabi Allah',
-    url: 'https://menempiq77.github.io/Rabi-Allah',
+    url: pageUrl('/'),
     inLanguage: ['en', 'ar'],
     publisher: { '@type': 'Organization', name: 'Rabi Allah' },
   }
@@ -41,10 +42,6 @@ export default function Home() {
         keywords={t('home.seoKeywords')}
         path="/"
         lang={lang}
-        alternates={[
-          { hrefLang: 'en', path: '/' },
-          { hrefLang: 'ar', path: '/ar' },
-        ]}
       />
       <JsonLd data={organizationData} />
       <JsonLd data={websiteData} />
@@ -74,6 +71,7 @@ export default function Home() {
             <img
               src={asset('/images/welcome-quran.jpg')}
               alt={t('home.imageAlt')}
+              loading="lazy"
               className="aspect-square w-full rounded-2xl object-cover shadow-2xl"
             />
           </div>
@@ -107,6 +105,8 @@ export default function Home() {
                     <img
                       src={asset(article.image)}
                       alt={content.title}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                   </div>

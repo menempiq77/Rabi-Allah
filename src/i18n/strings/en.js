@@ -4,6 +4,7 @@ const en = {
     home: 'Home',
     about: 'About',
     articles: 'Articles',
+    videos: 'Videos',
     contact: 'Contact',
     watchYouTube: 'Watch on YouTube',
     logoAlt: 'Rabi Allah logo',
@@ -221,6 +222,14 @@ const en = {
     watch: 'Video',
   },
   articleDetail: {
+    summary: 'Quick answer',
+    contents: 'On this page',
+    fullText: 'Read the full article',
+    takeaways: 'Key takeaways',
+    sources: 'Sources',
+    related: 'Read Also: Related Islamic Articles',
+    subscribe: 'Subscribe to Rabi Allah on YouTube',
+    playVideo: 'Play video: {title}',
     notFound: 'Article not found',
     backToArticles: 'Back to articles',
     allArticles: 'All Articles',
@@ -232,6 +241,10 @@ const en = {
   },
   social: {
     followFacebook: 'Follow us on Facebook',
+  },
+  videos: {
+    title: 'Islamic Videos',
+    description: 'Watch reflections on the Qur’an, Islamic psychology and current events, and read the accompanying articles.',
   },
 }
 

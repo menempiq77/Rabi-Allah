@@ -11,6 +11,7 @@ export default function Footer() {
     ['home', '/'],
     ['about', '/about'],
     ['articles', '/articles'],
+    ['videos', '/videos'],
     ['contact', '/contact'],
   ]
 
@@ -23,6 +24,8 @@ export default function Footer() {
               <img
                 src={asset('/images/logo.png')}
                 alt={t('footer.logoAlt')}
+                width="798"
+                height="750"
                 className="h-8 w-auto"
               />
               <h3 className="text-lg font-serif font-bold text-slate-900">
@@ -70,7 +73,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-12 border-t border-slate-200 pt-8 text-center text-sm text-slate-500">
-          <p>{t('footer.designedBy', { year: new Date().getFullYear() })}</p>
+          <p suppressHydrationWarning>{t('footer.designedBy', { year: new Date().getUTCFullYear() })}</p>
         </div>
       </div>
     </footer>

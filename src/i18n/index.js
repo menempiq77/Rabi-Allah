@@ -2,6 +2,8 @@ import { createContext, createElement, useContext, useMemo } from 'react'
 import en from './strings/en'
 import ar from './strings/ar'
 
+export { localePath } from '../lib/site'
+
 const LanguageContext = createContext({
   lang: 'en',
   t: (key) => key,
@@ -9,18 +11,6 @@ const LanguageContext = createContext({
 
 function getValue(dictionary, key) {
   return key.split('.').reduce((value, part) => value?.[part], dictionary)
-}
-
-export function localePath(lang, path = '/') {
-  const normalized = path.startsWith('/') ? path : `/${path}`
-  const isArabicPath = normalized === '/ar' || normalized.startsWith('/ar/')
-  const englishPath = isArabicPath ? normalized.slice(3) || '/' : normalized
-
-  if (lang === 'ar') {
-    return englishPath === '/' ? '/ar' : `/ar${englishPath}`
-  }
-
-  return englishPath
 }
 
 export function LanguageProvider({ lang = 'en', children }) {

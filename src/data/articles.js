@@ -53,6 +53,7 @@ const writtenArticleKeywords = {
 const writtenArticles = [
   {
     slug: 'wife-responsibilities-in-islam',
+    modified: '2026-12-24',
     title: 'What Does Islam Really Ask of a Wife? Responsibilities With Mercy',
     date: '2025-01-26',
     icon: Heart,
@@ -70,7 +71,7 @@ const writtenArticles = [
       },
       {
         type: 'li',
-        text: 'Obedience to the Husband (Within Limits of Islam): A wife is expected to cooperate and respect her husband’s leadership, as long as it aligns with Islamic principles. Qur’an: “…the righteous women are devoutly obedient and guard in the husband’s absence what Allah would have them guard…” (Surah An-Nisa, 4:34) Hadith: The Prophet Muhammad (PBUH) said: “If a woman prays her five daily prayers, fasts her month (Ramadan), guards her chastity, and obeys her husband, it will be said to her: ‘Enter Paradise through any of the gates you wish.\'” (Sunan Ibn Majah, 1854)',
+        text: 'Obedience to the Husband (Within Limits of Islam): A wife is expected to cooperate and respect her husband’s leadership, as long as it aligns with Islamic principles. Qur’an: “…the righteous women are devoutly obedient and guard in the husband’s absence what Allah would have them guard…” (Surah An-Nisa, 4:34). The Prophet ﷺ taught that obedience is only in what is right (Sahih al-Bukhari, 7257).',
       },
       {
         type: 'li',
@@ -100,6 +101,7 @@ const writtenArticles = [
   },
   {
     slug: 'husband-responsibilities-in-islam',
+    modified: '2026-12-24',
     title: 'A Husband in Islam: Protector, Provider… and the Kindest at Home?',
     date: '2025-01-26',
     icon: Users,
@@ -125,7 +127,7 @@ const writtenArticles = [
       },
       {
         type: 'li',
-        text: 'Spiritual Guidance: A husband should lead his family in matters of faith, ensuring the family stays connected to Allah (SWT). Qur’an: “O you who have believed, protect yourselves and your families from a Fire whose fuel is people and stones…” (Surah At-Tahrim, 66:6) Hadith: The Prophet (PBUH) instructed: “When a man teaches his child or his family good manners and Islam, it will be a source of reward for him.” (Sunan Ibn Majah, 229)',
+        text: 'Spiritual Guidance: A husband should help his family stay connected to Allah. Qur’an: “O you who have believed, protect yourselves and your families from a Fire whose fuel is people and stones…” (Surah At-Tahrim, 66:6). The Prophet ﷺ taught that the best among us are those who learn and teach the Qur’an (Sahih al-Bukhari, 5027).',
       },
       {
         type: 'li',
@@ -133,7 +135,7 @@ const writtenArticles = [
       },
       {
         type: 'li',
-        text: 'Patience and Forgiveness: Husbands should demonstrate patience, overlook minor faults, and maintain a forgiving attitude. Hadith: The Prophet (PBUH) said: “A believing man should not hate a believing woman; if he dislikes one of her traits, he will be pleased with another.” (Sahih Muslim, 1467)',
+        text: 'Patience and Forgiveness: Husbands should demonstrate patience, overlook minor faults, and maintain a forgiving attitude. Hadith: The Prophet (PBUH) said: “A believing man should not hate a believing woman; if he dislikes one of her traits, he will be pleased with another.” (Sahih Muslim, 1468b)',
       },
       {
         type: 'h',
@@ -147,6 +149,7 @@ const writtenArticles = [
   },
   {
     slug: 'responsibilities-of-a-ruler-in-islam',
+    modified: '2026-12-24',
     title: 'Every Leader Will Be Asked: A Ruler’s Responsibilities in Islam',
     date: '2025-01-26',
     icon: Scale,
@@ -168,7 +171,7 @@ const writtenArticles = [
       },
       {
         type: 'li',
-        text: 'Care for the People: The ruler should prioritize the people’s welfare, protect their lives, and meet their needs. Hadith: The Prophet Muhammad (PBUH) said: “The leader of a people is their servant.” (Sunan Abi Dawood, 2858)',
+        text: 'Care for the People: The ruler should prioritize the people’s welfare, protect their lives, and meet their needs. The Prophet ﷺ taught that a ruler is a guardian accountable for those in his care (Sahih al-Bukhari, 893).',
       },
       {
         type: 'li',
@@ -176,7 +179,7 @@ const writtenArticles = [
       },
       {
         type: 'li',
-        text: 'Protect Rights and Prevent Oppression: The ruler must prevent tyranny and ensure peace and security for all. Hadith: The Prophet Muhammad (PBUH) said: “A ruler who is just will be under the shade of Allah on the Day of Resurrection.” (Sahih Muslim, 1827)',
+        text: 'Protect Rights and Prevent Oppression: The ruler must prevent tyranny and ensure peace and security for all. The Prophet ﷺ listed the just ruler among those whom Allah will shade on the Day of Resurrection (Sahih al-Bukhari, 1423).',
       },
       {
         type: 'li',
@@ -334,6 +337,8 @@ const writtenArticles = [
   },
   {
     slug: 'hurricane-milton-islamic-reflection',
+    modified: '2026-12-24',
+    answer: 'An Islamic response to a disaster is to pray, seek forgiveness, and help people affected by it. Past events described in the Qur’an are reminders, not proof of a particular storm’s purpose.',
     title: 'When the Storm Hits: Hurricane Milton Through Islamic Eyes',
     date: '2024-10-15',
     icon: CloudRain,
@@ -392,7 +397,7 @@ const writtenArticles = [
       },
       {
         type: 'p',
-        text: 'Lessons from the Prophet ﷺ and His Companions Aisha (may Allah be pleased with her) narrated that when the Prophet Muhammad (PBUH) saw clouds, his face would change in fear of possible punishment. He would say: “O Allah! I seek refuge in You from its evil.” (Sahih Bukhari).',
+        text: 'Lessons from the Prophet ﷺ and His Companions: Aisha (may Allah be pleased with her) narrated that the Prophet’s expression changed when he saw clouds (Sahih al-Bukhari, 3206). In stormy winds, he asked Allah for their good and sought refuge from their evil (Sahih Muslim, 899b).',
       },
       {
         type: 'p',
@@ -709,6 +714,9 @@ const writtenArticles = [
   },
   {
     slug: 'mercy-of-the-prophet-in-the-mosque',
+    modified: '2026-12-24',
+    answer: 'When a Bedouin urinated in the mosque, the Prophet ﷺ told the people to let him finish and then clean the spot with water (Sahih al-Bukhari, 220). He corrected the mistake without humiliating the man.',
+    takeaways: ['Correct a mistake without causing greater harm.', 'Respect places of worship and teach their etiquette with patience.'],
     title: 'A Man Urinated in the Mosque… Did They Kill Him? Watch the Incredible Response!',
     date: '2024-06-27',
     icon: HeartHandshake,
@@ -723,7 +731,7 @@ const writtenArticles = [
       },
       {
         type: 'p',
-        text: 'All praise be to Allah and peace be upon Prophet Muhammad Salla Alahu Alayhi Wa Salam.',
+        text: 'The discussion below retells the story for reflection. Its reconstructed dialogue is not a hadith quotation; the primary narrations are linked in Sources.',
       },
       {
         type: 'h',
@@ -825,6 +833,12 @@ const writtenArticles = [
   },
   {
     slug: 'the-power-of-dua',
+    modified: '2026-12-24',
+    takeaways: [
+      'Turn to Allah in repentance, as Adam and Eve did in Qur’an 7:23.',
+      'Call upon Allah in distress, as Yunus did in Qur’an 21:87–88.',
+      'Ask for forgiveness and make time for supplication, including the last third of the night.',
+    ],
     title: 'Dua Changes Everything: The Power of Calling on Allah',
     date: '2024-06-20',
     icon: Sparkles,
@@ -839,7 +853,7 @@ const writtenArticles = [
       },
       {
         type: 'p',
-        text: 'The Prophet Muhammad (ﷺ) said, “Nothing can change Qadr (destiny) except Dua.” [Tirmidhi]',
+        text: 'The Prophet Muhammad ﷺ said, “Nothing turns back the Decree except supplication” (Jamiʿ at-Tirmidhi, 2139).',
       },
       {
         type: 'h',
@@ -883,7 +897,7 @@ const writtenArticles = [
       },
       {
         type: 'p',
-        text: 'The Prophet Muhammad (ﷺ) said, “No Muslim ever says the Dua of Dhun-Nun except that Allah (SWT) will respond to him.” [Musnad Imam Ahmed]',
+        text: 'The Prophet ﷺ taught that when a Muslim calls upon Allah with the supplication of Dhun-Nun, Allah responds (Jamiʿ at-Tirmidhi, 3505).',
       },
       {
         type: 'h',
@@ -957,7 +971,7 @@ const legacyArabicContent = {
     blocks: [
       `في الإسلام، تؤدي الزوجة دورًا أساسيًا في حفظ السلام والوئام والسلامة الروحية لأسرتها. وتسترشد مسؤولياتها بالقرآن والحديث، وتؤكد الإخلاص واللطف والتعاون في بناء أسرة قوية.`,
       'مسؤوليات الزوجة',
-      `طاعة الزوج (في حدود الإسلام): يُنتظر من الزوجة أن تتعاون مع زوجها وتحترم قيادته ما دام ذلك موافقًا لمبادئ الإسلام. قال الله تعالى: «فَالصَّالِحَاتُ قَانِتَاتٌ حَافِظَاتٌ لِلْغَيْبِ بِمَا حَفِظَ اللَّهُ» (سورة النساء، 4:34). وقال النبي محمد ﷺ: «إذا صلت المرأة خمسها، وصامت شهرها، وحصنت فرجها، وأطاعت زوجها، قيل لها: ادخلي الجنة من أي أبواب الجنة شئت» (سنن ابن ماجه، 1854).`,
+      `طاعة الزوج (في حدود الإسلام): يُنتظر من الزوجة أن تتعاون مع زوجها وتحترم قيادته ما دام ذلك موافقًا لمبادئ الإسلام. قال الله تعالى: «فَالصَّالِحَاتُ قَانِتَاتٌ حَافِظَاتٌ لِلْغَيْبِ بِمَا حَفِظَ اللَّهُ» (سورة النساء، 4:34). وبيّن النبي ﷺ أن الطاعة إنما تكون في المعروف (صحيح البخاري، 7257).`,
       `رعاية المنزل: تُؤتمن الزوجة على إدارة شؤون المنزل، لتجعله مكانًا للراحة والسكينة. قال النبي ﷺ: «والمرأة راعية على بيت زوجها وهي مسؤولة عن رعيتها» (صحيح البخاري، 893).`,
       `تقديم الحب والدعم: يشمل دور الزوجة تقديم الدعم العاطفي والحب لزوجها وأبنائها، وتهيئة بيئة حانية. قال الله تعالى: «وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً» (سورة الروم، 30:21).`,
       `صون الشرف والأمانة: يجب على الزوجة أن تحفظ شرف زوجها وخصوصياتهما والثقة المشتركة بينهما. قال الله تعالى: «فَالصَّالِحَاتُ قَانِتَاتٌ حَافِظَاتٌ لِلْغَيْبِ بِمَا حَفِظَ اللَّهُ» (سورة النساء، 4:34).`,
@@ -975,9 +989,9 @@ const legacyArabicContent = {
       'مسؤوليات الزوج',
       `النفقة: يجب على الزوج أن يوفر لأسرته حاجاتها الأساسية من طعام وكسوة ومسكن بحسب قدرته. قال الله تعالى: «الرِّجَالُ قَوَّامُونَ عَلَى النِّسَاءِ بِمَا فَضَّلَ اللَّهُ بَعْضَهُمْ عَلَىٰ بَعْضٍ وَبِمَا أَنفَقُوا مِنْ أَمْوَالِهِمْ» (سورة النساء، 4:34).`,
       `حسن المعاملة والمحبة: يجب على الزوج أن يعامل زوجته وأسرته باللطف والاحترام والمحبة، وأن يهيئ بيتًا يسوده السلام. قال الله تعالى: «وَعَاشِرُوهُنَّ بِالْمَعْرُوفِ» (سورة النساء، 4:19). وقال النبي محمد ﷺ: «خيركم خيركم لأهله، وأنا خيركم لأهلي» (سنن الترمذي، 3895).`,
-      `التوجيه الروحي: ينبغي للزوج أن يقود أسرته في أمور الإيمان، وأن يحافظ على صلتها بالله تعالى. قال الله تعالى: «يَا أَيُّهَا الَّذِينَ آمَنُوا قُوا أَنفُسَكُمْ وَأَهْلِيكُمْ نَارًا وَقُودُهَا النَّاسُ وَالْحِجَارَةُ...» (سورة التحريم، 66:6). وقال النبي ﷺ: «من علّم ولده أو أهله الأدب والإسلام كان ذلك له صدقة» (سنن ابن ماجه، 229).`,
+      `التوجيه الروحي: ينبغي للزوج أن يعين أسرته على تقوية صلتها بالله تعالى. قال الله تعالى: «يَا أَيُّهَا الَّذِينَ آمَنُوا قُوا أَنفُسَكُمْ وَأَهْلِيكُمْ نَارًا وَقُودُهَا النَّاسُ وَالْحِجَارَةُ...» (سورة التحريم، 66:6). وقال النبي ﷺ: «خيركم من تعلّم القرآن وعلّمه» (صحيح البخاري، 5027).`,
       `العدل والإنصاف: إذا كان للرجل أكثر من زوجة، وجب عليه أن يعاملهن بالمساواة والعدل. قال الله تعالى: «فَإِنْ خِفْتُمْ أَلَّا تَعْدِلُوا فَوَاحِدَةً» (سورة النساء، 4:3).`,
-      `الصبر والعفو: ينبغي للأزواج أن يتحلوا بالصبر، ويتجاوزوا عن الهفوات الصغيرة، ويحافظوا على روح العفو. قال النبي ﷺ: «لا يَفْرَكْ مؤمنٌ مؤمنةً؛ إن كره منها خلقًا رضي منها آخر» (صحيح مسلم، 1467).`,
+      `الصبر والعفو: ينبغي للأزواج أن يتحلوا بالصبر، ويتجاوزوا عن الهفوات الصغيرة، ويحافظوا على روح العفو. قال النبي ﷺ: «لا يَفْرَكْ مؤمنٌ مؤمنةً؛ إن كره منها خلقًا رضي منها آخر» (صحيح مسلم، 1468b).`,
       'الخلاصة',
       'ترتكز مسؤوليات الزوج في الإسلام على المحبة والعدل ومراقبة الله. وبأداء هذه الأدوار، يهيئ الزوج بيئة حانية ورافعـة للروح في أسرته، تجمع بين النجاح في الدنيا والأجر في الآخرة.',
     ],
@@ -990,9 +1004,9 @@ const legacyArabicContent = {
       'ترتكز مسؤوليات الحاكم في الإسلام تجاه شعبه على العدل والرحمة والمساءلة. ويُعد الحاكم راعيًا مؤتمنًا على رعاية رعيته، وضمان حقوقهم، وإقامة شرع الله سبحانه وتعالى.',
       'المسؤوليات:',
       `إقامة العدل: يجب على الحاكم أن يحكم بالإنصاف، وألا يظلم أحدًا، وأن ينال كل إنسان حقوقه. قال الله تعالى: «إِنَّ اللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا الْأَمَانَاتِ إِلَىٰ أَهْلِهَا وَإِذَا حَكَمْتُم بَيْنَ النَّاسِ أَن تَحْكُمُوا بِالْعَدْلِ» (سورة النساء، 4:58).`,
-      `رعاية الشعب: ينبغي للحاكم أن يجعل مصلحة الناس أولوية، وأن يحمي حياتهم ويلبي حاجاتهم. قال النبي محمد ﷺ: «سيد القوم خادمهم» (سنن أبي داود، 2858).`,
+      `رعاية الشعب: ينبغي للحاكم أن يجعل مصلحة الناس أولوية، وأن يحمي حياتهم ويلبي حاجاتهم. وبيّن النبي ﷺ أن الحاكم راعٍ ومسؤول عن رعيته (صحيح البخاري، 893).`,
       `إقامة الشريعة: يتحمل الحاكم مسؤولية تطبيق أحكام الله وبناء مجتمع قائم على الإيمان والأخلاق. قال الله تعالى: «الَّذِينَ إِن مَّكَّنَّاهُمْ فِي الْأَرْضِ أَقَامُوا الصَّلَاةَ وَآتَوُا الزَّكَاةَ وَأَمَرُوا بِالْمَعْرُوفِ وَنَهَوْا عَنِ الْمُنكَرِ» (سورة الحج، 22:41).`,
-      `حماية الحقوق ومنع الظلم: يجب على الحاكم أن يمنع الطغيان ويضمن السلام والأمن للجميع. قال النبي محمد ﷺ: «إن الإمام العادل في ظل الله يوم القيامة» (صحيح مسلم، 1827).`,
+      `حماية الحقوق ومنع الظلم: يجب على الحاكم أن يمنع الطغيان ويضمن السلام والأمن للجميع. وذكر النبي ﷺ الإمام العادل في السبعة الذين يظلهم الله في ظله يوم القيامة (صحيح البخاري، 1423).`,
       `الشورى والمساءلة: ينبغي للحاكم أن يستشير أهل الرأي والناس في اتخاذ القرارات، وأن يبقى مسؤولًا عن أعماله. قال الله تعالى: «وَشَاوِرْهُمْ فِي الْأَمْرِ فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللَّهِ» (سورة آل عمران، 3:159).`,
       'الخلاصة:',
       'الحاكم في الإسلام ليس مستبدًا، بل خادم للشعب ومسؤول أمام الله. وبأداء هذه المسؤوليات، يحقق مجتمعًا عادلًا يسوده الوئام.',
@@ -1039,6 +1053,7 @@ const legacyArabicContent = {
   },
   'hurricane-milton-islamic-reflection': {
     title: 'حين تضرب العاصفة: إعصار ميلتون بعيون إسلامية',
+    answer: 'من هدي الإسلام عند الكوارث الدعاء والاستغفار وإغاثة المتضررين. وقصص القرآن تذكّرنا بالعبرة، ولا تدلّ على سبب غيبي لعاصفة بعينها.',
     excerpt:
       'مقدمة: كارثة حديثة. في الآونة الأخيرة ضرب إعصار ميلتون ولاية فلوريدا، مخلفًا دمارًا واسعًا. فقد سببت الرياح التي تجاوزت سرعتها 120 ميلًا في الساعة فيضانات هائلة، ودمرت المنازل، وقطعت الكهرباء، وأودت مأساويًا بحياة 16 شخصًا.',
     blocks: [
@@ -1054,7 +1069,7 @@ const legacyArabicContent = {
       'الاستغفار: قال الله تعالى في القرآن: «وَمَا كَانَ اللَّهُ مُعَذِّبَهُمْ وَهُمْ يَسْتَغْفِرُونَ» (سورة الأنفال، 8:33).',
       'الإكثار من الأعمال الصالحة: ينبغي أن تدفعنا الكوارث إلى الإكثار من العبادة والعمل الصالح، تذكيرًا بفناء الدنيا وسرعة زوالها.',
       'مساعدة الآخرين: كان النبي ﷺ وأصحابه يسارعون إلى إغاثة المتضررين من الكوارث. وعلينا أن نقتدي بهم بمساعدة المحتاجين في هذه الأوقات، بالصدقة أو الدعم أو الإحسان.',
-      'دروس من النبي ﷺ وأصحابه. روت عائشة رضي الله عنها أنه عندما كان النبي محمد ﷺ يرى السحاب يتغير وجهه خوفًا من نزول العذاب، وكان يقول: «اللهم إني أعوذ بك من شرها» (صحيح البخاري).',
+      'دروس من النبي ﷺ وأصحابه: روت عائشة رضي الله عنها أن وجه النبي ﷺ كان يتغيّر حين يرى السحاب (صحيح البخاري، 3206). وإذا عصفت الريح سأل الله خيرها واستعاذ به من شرها (صحيح مسلم، 899b).',
       'وبالمثل، كان عمر بن الخطاب رضي الله عنه يكثر من الدعاء والصدقة في أوقات الكوارث، ويحث الناس على الاستغفار.',
       'الخلاصة: دعوة إلى العمل. إن الكوارث الطبيعية، كالأعاصير والزلازل والفيضانات، آيات من الله تذكرنا بالرجوع إليه والتوبة. ولا ينبغي أن يكون هدفنا مجرد النجاة في هذه الحياة، بل الفوز في الآخرة. فلنستجب لهذه الآيات، ولنستغفر الله، ولنجتهد في تقوية علاقتنا به.',
       'نسأل الله أن يحمينا ويهدينا ويرزقنا النجاح في الدنيا والآخرة. آمين.',
@@ -1144,11 +1159,13 @@ const legacyArabicContent = {
     ],
   },
   'mercy-of-the-prophet-in-the-mosque': {
+    answer: 'حين بال أعرابي في المسجد، أمر النبي ﷺ بتركه حتى يفرغ ثم بصب الماء على الموضع (صحيح البخاري، 220). فصحّح الخطأ دون أن يُهين الرجل.',
+    takeaways: ['صحّح الخطأ من غير أن تتسبب في ضرر أكبر.', 'احترم أماكن العبادة وعلّم آدابها بالرفق والصبر.'],
     title: 'رجل بال في المسجد... هل قتلوه؟ شاهدوا ردّ الفعل العجيب!',
     excerpt: 'الحمد لله، والصلاة والسلام على النبي محمد صلى الله عليه وسلم.',
     blocks: [
       'درس في الرحمة والحكمة: قصة الأعرابي في مسجد النبي',
-      'الحمد لله، والصلاة والسلام على النبي محمد صلى الله عليه وسلم.',
+      'يعيد الحوار الآتي سرد القصة للعبرة، وليس الحوار المصاغ فيه نصًّا للحديث. تجد روايات الحديث في قسم المصادر.',
       'رحلة أعرابي إلى المدينة',
       'قدم رجل أعرابي إلى المدينة، مدينة النبي محمد ﷺ، وقد دعته إليها رسالة الإسلام وهو في الصحراء. فقادته فطرته السليمة وقلبه الصادق إلى الدخول في الإسلام طوعًا. وبينما كان يتجول في شوارع المدينة، رأى مسجد النبي محمد ﷺ، وأراد أن يصلي ركعتين قبل أن ينصرف إلى حاجته. فدخل المسجد ووقف يصلي قريبًا من النبي محمد ﷺ وأصحابه.',
       'بعد أن أتم صلاته واستعد للخروج، شعر بالحاجة إلى قضاء حاجته. ولم يدرك حرمة المسجد، فبدأ يقضي حاجته داخله. وكان هذا الفعل المشين غير مقبول، ولا سيما لما فيه من انتهاك لحرمة مسجد النبي.',
@@ -1176,12 +1193,17 @@ const legacyArabicContent = {
     ],
   },
   'the-power-of-dua': {
+    takeaways: [
+      'ارجع إلى الله بالتوبة كما فعل آدم وزوجه (الأعراف: 23).',
+      'ادعُ الله في الشدة كما فعل يونس عليه السلام (الأنبياء: 87–88).',
+      'استغفر الله وخصّص وقتًا للدعاء، ومن ذلك الثلث الأخير من الليل.',
+    ],
     title: 'الدعاء يغيّر كل شيء: قوة مناجاة الله',
     excerpt:
       'إن الدعاء من أعظم العبادات التي تظهر إخلاصك وتواضعك وصدقك مع الله سبحانه وتعالى. وهو وسيلة قوية ننال بها بركات الله وندفع بها البلاء والشر.',
     blocks: [
       'إن الدعاء من أعظم العبادات التي تظهر إخلاصك وتواضعك وصدقك مع الله سبحانه وتعالى. وهو وسيلة قوية ننال بها بركات الله وندفع بها البلاء والشر.',
-      'قال النبي محمد ﷺ: «لا يرد القدر إلا الدعاء» (الترمذي).',
+      'قال النبي محمد ﷺ: «لا يرد القضاء إلا الدعاء» (جامع الترمذي، 2139).',
       'أمثلة على قوة الدعاء في الإسلام',
       'دعاء آدم وحواء عليهما السلام',
       'غيّر دعاء آدم وحواء ما نزل بهما:',
@@ -1192,7 +1214,7 @@ const legacyArabicContent = {
       'لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ (سورة الأنبياء، 21:87).',
       'وفي الآية التالية استجاب الله تعالى دعاءه وغيّر حاله:',
       'فَاسْتَجَبْنَا لَهُ وَنَجَّيْنَاهُ مِنَ الْغَمِّ ۚ وَكَذَٰلِكَ نُنجِي الْمُؤْمِنِينَ (سورة الأنبياء، 21:88).',
-      'قال النبي محمد ﷺ: «دعوة ذي النون ما دعا بها مكروب إلا استجاب الله له» (مسند الإمام أحمد).',
+      'بيّن النبي ﷺ أن المسلم إذا دعا الله بدعوة ذي النون استجاب له (جامع الترمذي، 3505).',
       'أهمية الدعاء المستمر',
       'كان النبي محمد ﷺ يكثر من الدعاء، وينبغي أن نتعلم من هديه. ومن أدعيته الدائمة:',
       'اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي وأبوء بذنبي، فاغفر لي فإنه لا يغفر الذنوب إلا أنت.',

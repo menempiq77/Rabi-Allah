@@ -1,15 +1,15 @@
 import { useParams, Link, Navigate } from 'react-router-dom'
 import SEO from '../components/SEO'
 import JsonLd from '../components/JsonLd'
-import { ArrowLeft } from 'lucide-react'
+import YouTubeFacade from '../components/YouTubeFacade'
+import { ArrowLeft, Youtube } from 'lucide-react'
 import { articles } from '../data/articles'
 import { asset } from '../lib/asset'
 import { localizeArticle } from '../lib/article'
 import { localePath, useLang, useT } from '../i18n'
+import { imageUrl, pageUrl } from '../lib/site'
+import { articleReferences } from '../data/articleReferences'
 
-function absoluteUrl(path) {
-  return /^(https?:)?\/\//.test(path) ? path : `https://menempiq77.github.io/Rabi-Allah${path}`
-}
 function durationToIso8601(seconds) {
   if (!seconds) return undefined
   const hours = Math.floor(seconds / 3600)
@@ -48,40 +48,44 @@ export default function ArticleDetail() {
         day: 'numeric',
         month: 'long',
         year: 'numeric',
+        timeZone: 'UTC',
       })
     : null
-  const image = article.image ? absoluteUrl(article.image) : undefined
+  const image = imageUrl(content.image)
   const currentPath = localePath(lang, path)
+  const canonical = pageUrl(currentPath)
+  const headings = content.blocks.flatMap((block, index) =>
+    block.type === 'h' ? [{ id: `section-${index + 1}`, title: block.text }] : [],
+  )
+  const listItems = content.blocks.filter((block) => block.type === 'li').map((block) => block.text)
+  const takeaways = content.takeaways || (listItems.length
+    ? listItems.slice(0, 3)
+    : content.faq?.length ? content.faq.slice(0, 2).map(({ a }) => a) : [content.answer || content.excerpt])
+  const references = articleReferences(article.slug, lang)
   const relatedArticles = articles
     .filter((item) => item.slug !== article.slug && (!isArabic || item.ar))
     .slice(0, 3)
-  const alternates = hasArabic
-    ? [
-        { hrefLang: 'en', path },
-        { hrefLang: 'ar', path: `/ar${path}` },
-      ]
-    : undefined
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: content.title,
     alternativeHeadline: content.metaTitle,
-    description: content.excerpt,
+    description: content.answer || content.excerpt,
     keywords: content.keywords,
     image,
-    url: `https://menempiq77.github.io/Rabi-Allah${currentPath}`,
+    url: canonical,
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://menempiq77.github.io/Rabi-Allah${currentPath}`,
-      url: `https://menempiq77.github.io/Rabi-Allah${currentPath}`,
+      '@id': canonical,
     },
     datePublished: article.date,
+    dateModified: article.modified,
     inLanguage: lang,
     author: { '@type': 'Organization', name: 'Rabi Allah' },
     publisher: {
       '@type': 'Organization',
       name: 'Rabi Allah',
-      logo: 'https://menempiq77.github.io/Rabi-Allah/images/logo.png',
+      logo: imageUrl('/images/logo.png'),
     },
   }
   const videoSchema = article.video
@@ -89,12 +93,11 @@ export default function ArticleDetail() {
         '@context': 'https://schema.org',
         '@type': 'VideoObject',
         name: content.title,
-        description: content.excerpt,
-        thumbnailUrl: image,
-        uploadDate: article.date,
+        description: content.answer || content.excerpt,
+        thumbnailUrl: `https://i.ytimg.com/vi/${article.video}/hqdefault.jpg`,
+        uploadDate: article.videoUploadDate,
         duration: durationToIso8601(article.videoDuration),
         embedUrl: `https://www.youtube-nocookie.com/embed/${article.video}`,
-        contentUrl: `https://www.youtube.com/watch?v=${article.video}`,
         inLanguage: lang,
       }
     : null
@@ -109,36 +112,46 @@ export default function ArticleDetail() {
         })),
       }
     : null
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      [t('nav.home'), pageUrl(localePath(lang, '/'))],
+      [t('nav.articles'), pageUrl(localePath(lang, '/articles'))],
+      [content.title, canonical],
+    ].map(([name, item], index) => ({ '@type': 'ListItem', position: index + 1, name, item })),
+  }
 
   return (
     <>
       <SEO
         title={content.metaTitle || content.title}
-        description={content.excerpt}
+        description={content.answer || content.excerpt}
         keywords={content.keywords}
         image={content.image}
         type="article"
         lang={lang}
-        path={currentPath}
-        alternates={alternates}
+        path={path}
+        hasArabic={hasArabic}
       />
       <JsonLd data={articleSchema} />
       {videoSchema && <JsonLd data={videoSchema} />}
       {faqSchema && <JsonLd data={faqSchema} />}
-      <div className="relative h-72 overflow-hidden sm:h-96">
+      <JsonLd data={breadcrumbSchema} />
+      <div className="relative flex min-h-56 items-end overflow-hidden bg-primary-950 sm:min-h-[16rem]">
         <img
           src={asset(article.image)}
-          alt={`${content.title} — Rabi Allah Islamic article`}
-          className="h-full w-full object-cover"
+          alt={content.title}
+          className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-primary-950/95 via-primary-900/80 to-primary-900/40" />
-        <div className="absolute inset-0 flex items-end">
-          <div className="mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
+        <div className="relative w-full">
+          <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
             <Link
               to={localePath(lang, '/articles')}
               className="mb-4 inline-flex items-center text-sm text-primary-200 hover:text-white"
             >
-              <ArrowLeft className="mr-2 h-4 w-4" />
+              <ArrowLeft className="me-2 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
               {t('articleDetail.allArticles')}
             </Link>
             <div className="flex items-center gap-4">
@@ -152,7 +165,7 @@ export default function ArticleDetail() {
           </div>
         </div>
       </div>
-      <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+      <article className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         {hasArabic && (
           <Link
             to={localePath(isArabic ? 'en' : 'ar', `/articles/${article.slug}`)}
@@ -162,23 +175,22 @@ export default function ArticleDetail() {
           </Link>
         )}
         {formattedDate && (
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary-700">
+          <time dateTime={article.date} className="mb-4 block text-sm font-semibold text-primary-700">
             {formattedDate}
-          </p>
+          </time>
         )}
-        <p className="mt-3 text-lg font-medium leading-relaxed text-slate-700">{content.excerpt}</p>
+        <section className="rounded-xl border border-primary-200 bg-primary-50 p-5">
+          <h2 className="text-sm font-bold text-primary-900">{t('articleDetail.summary')}</h2>
+          <p className="mt-2 text-lg leading-relaxed text-slate-800">{content.answer || content.excerpt}</p>
+        </section>
         {article.video && (
-          <div className="mt-10">
-            <div className="aspect-video overflow-hidden rounded-2xl shadow-lg">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${article.video}`}
-                title={content.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-                className="h-full w-full"
-              />
-            </div>
+          <div className="mt-6">
+            <YouTubeFacade
+              key={article.video}
+              video={article.video}
+              title={content.title}
+              playLabel={t('articleDetail.playVideo', { title: content.title })}
+            />
             <a
               href={`https://www.youtube.com/watch?v=${article.video}`}
               target="_blank"
@@ -189,10 +201,23 @@ export default function ArticleDetail() {
             </a>
           </div>
         )}
-        <div className="mt-10 space-y-6 text-lg leading-relaxed text-slate-700">
+        {headings.length > 0 && (
+          <nav aria-labelledby="article-contents" className="mt-8 rounded-xl border border-slate-200 bg-white p-5">
+            <h2 id="article-contents" className="font-bold text-slate-900">{t('articleDetail.contents')}</h2>
+            <ul className="mt-3 list-disc space-y-2 ps-5">
+              {headings.map(({ id, title }) => (
+                <li key={id}>
+                  <a href={`#${id}`} className="text-primary-800 underline underline-offset-2">{title}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        <section className="mt-8 space-y-6 text-lg leading-relaxed text-slate-700">
+          {article.video && <h2 className="text-2xl font-bold text-slate-900">{t('articleDetail.fullText')}</h2>}
           {content.blocks.map((block, idx) =>
             block.type === 'h' ? (
-              <h2 key={idx} className="pt-4 text-2xl font-bold text-slate-900">
+              <h2 key={idx} id={`section-${idx + 1}`} className="scroll-mt-24 pt-4 text-2xl font-bold text-slate-900">
                 {block.text}
               </h2>
             ) : block.type === 'li' ? (
@@ -211,11 +236,31 @@ export default function ArticleDetail() {
               <p key={idx}>{block.text}</p>
             ),
           )}
-        </div>
+        </section>
+        {takeaways.length > 0 && (
+          <section className="mt-10 rounded-xl bg-primary-50 p-5 text-slate-800">
+            <h2 className="text-xl font-bold text-primary-950">{t('articleDetail.takeaways')}</h2>
+            <ul className="mt-3 list-disc space-y-2 ps-5">
+              {takeaways.map((item, index) => <li key={index}>{item}</li>)}
+            </ul>
+          </section>
+        )}
+        {references.length > 0 && (
+          <section className="mt-10">
+            <h2 className="text-xl font-bold text-slate-900">{t('articleDetail.sources')}</h2>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {references.map(({ url, label }) => (
+                <li key={url}>
+                  <a href={url} className="inline-block rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-primary-800 underline underline-offset-2">{label}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {content.faq?.length > 0 && (
           <section className="mt-14 border-t border-slate-200 pt-10">
             <h2 className="text-2xl font-bold text-slate-900">
-              {isArabic ? 'أسئلة شائعة' : t('articleDetail.faq')}
+              {t('articleDetail.faq')}
             </h2>
             <div className="mt-6 space-y-6">
               {content.faq.map(({ q, a }) => (
@@ -228,9 +273,9 @@ export default function ArticleDetail() {
           </section>
         )}
         {relatedArticles.length > 0 && (
-          <nav aria-label={isArabic ? 'مقالات ذات صلة' : 'Related Islamic articles'} className="mt-14 border-t border-slate-200 pt-10">
+          <nav aria-label={t('articleDetail.related')} className="mt-14 border-t border-slate-200 pt-10">
             <h2 className="text-2xl font-bold text-slate-900">
-              {isArabic ? 'اقرأ أيضًا: مقالات إسلامية ذات صلة' : 'Read Also: Related Islamic Articles'}
+              {t('articleDetail.related')}
             </h2>
             <ul className="mt-5 space-y-3">
               {relatedArticles.map((item) => {
@@ -249,13 +294,17 @@ export default function ArticleDetail() {
             </ul>
           </nav>
         )}
-        <div className="mt-12 border-t border-slate-200 pt-8">
+        <div className="mt-12 flex flex-wrap gap-4 border-t border-slate-200 pt-8">
+          <a href="https://www.youtube.com/@AllahuRabi?sub_confirmation=1" className="btn-primary" target="_blank" rel="noopener noreferrer">
+            <Youtube className="me-2 h-4 w-4" aria-hidden="true" />
+            {t('articleDetail.subscribe')}
+          </a>
           <Link to={localePath(lang, '/articles')} className="btn-secondary">
             <ArrowLeft className="mr-2 h-4 w-4" />
             {t('articleDetail.backToArticlesTitle')}
           </Link>
         </div>
-      </section>
+      </article>
     </>
   )
 }

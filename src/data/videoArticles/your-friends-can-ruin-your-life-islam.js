@@ -8,25 +8,25 @@ export default {
   video: 'nkka1XihGvQ',
   videoDuration: 466,
   image: 'https://i.ytimg.com/vi/nkka1XihGvQ/maxresdefault.jpg',
-  title: '75% Lied to Fit In: Your Friends Can Ruin Your Life',
+  title: 'About 75% Went Along: Your Friends Can Ruin Your Life',
   metaTitle: 'Peer Pressure in Islam: Do Not Be Imma’ah',
   keywords:
     'peer pressure islam, asch conformity experiment 75 percent, do not be immaah hadith, bad friends islam, musk seller blacksmith hadith, quran 25 27 29 bad friend, peer pressure islam, bad friends islam, choosing friends islam, asch experiment islam, islamic psychology, friends influence islam, good company islam',
   excerpt:
-    'In Asch’s conformity experiment, 75% of people lied about something obvious to fit in. Islam warned us about this long before psychology named it: do not be imma’ah.',
+    'In Asch’s conformity experiment, about 75% of participants agreed with the group’s wrong answer at least once. Islam warned us about following the crowd blindly: do not be imma’ah.',
   blocks: [
     {
       type: 'p',
       text: 'Peer pressure can change what a person says and does, even against the evidence of their own eyes. That is the direct lesson of one of psychology’s most famous experiments — and of a warning the Prophet Muhammad (peace be upon him) gave fourteen centuries earlier.',
     },
-    { type: 'h', text: 'The Asch experiment: 75% lied to fit in' },
+    { type: 'h', text: 'The Asch experiment: about 75% went along at least once' },
     {
       type: 'p',
-      text: 'In Solomon Asch’s conformity experiments in the 1950s, a participant was shown lines of clearly different lengths and asked which matched. Everyone else in the room — secretly working with the researcher — gave the same wrong answer. About 75% of participants went along with the group at least once, denying what their eyes plainly saw, rather than stand alone.',
+      text: 'In Solomon Asch’s conformity experiments in the 1950s, a participant was shown lines of clearly different lengths and asked which matched. On some trials, the other people in the room — secretly working with the researcher — gave the same wrong answer. About 75% of participants gave the group’s wrong answer at least once (Asch, “Opinions and Social Pressure,” 1955).',
     },
     {
       type: 'p',
-      text: 'If people will lie about a line on a card to fit in, what will they do about smoking, cheating, mocking religion, or worse, when the group is their friends?',
+      text: 'If group pressure can affect an answer about a line on a card, how might it affect harder decisions when the group is made up of friends?',
     },
     { type: 'h', text: 'Do not be imma’ah' },
     {
@@ -64,25 +64,25 @@ export default {
     },
     {
       q: 'What did the Asch experiment show?',
-      a: 'About 75% of participants conformed at least once to a group’s obviously wrong answer about line lengths, showing how strongly the desire to fit in can override clear perception.',
+      a: 'About 75% of participants gave the group’s wrong answer at least once in a line-length task, showing that group pressure can affect what people say.',
     },
   ],
   ar: {
-    title: '75% كذبوا لينسجموا: أصحابك قد يدمّرون حياتك',
+    title: 'نحو 75% سايروا الجماعة: أصحابك قد يدمّرون حياتك',
     metaTitle: 'ضغط الأقران في الإسلام: لا تكونوا إمّعة',
     keywords: 'ضغط الأقران الإسلام, تجربة آش 75 بالمئة, لا تكونوا إمعة, الصحبة السيئة, حامل المسك ونافخ الكير, الفرقان 28 29, ضغط الأقران في الإسلام, الصحبة السيئة, اختيار الأصدقاء في الإسلام, تجربة آش, علم النفس الإسلامي, تأثير الأصدقاء, الصحبة الصالحة',
     category: 'علم النفس الإسلامي',
     excerpt:
-      'في تجربة آش للامتثال كذب 75% من الناس في أمر واضح لينسجموا مع الجماعة. وقد حذّر الإسلام من هذا قبل أن يسمّيه علم النفس: لا تكونوا إمّعة.',
+      'في تجربة آش للامتثال، وافق نحو 75% من المشاركين الجماعة على إجابة خاطئة مرة واحدة على الأقل. وقد حذّر الإسلام من اتباع الجماعة بلا بصيرة: لا تكونوا إمّعة.',
     blocks: [
       {
         type: 'p',
         text: 'ضغط الأقران قد يغيّر ما يقوله الإنسان ويفعله حتى ضد ما تراه عيناه. هذا درس تجربة مشهورة في علم النفس، وتحذير نبوي قبل أربعة عشر قرنًا.',
       },
-      { type: 'h', text: 'تجربة آش: 75% كذبوا لينسجموا' },
+      { type: 'h', text: 'تجربة آش: نحو 75% سايروا الجماعة مرة واحدة على الأقل' },
       {
         type: 'p',
-        text: 'في تجارب سولومون آش في الخمسينيات عُرضت على المشارك خطوط مختلفة الطول بوضوح، وكان بقية الحاضرين متفقين سرًا مع الباحث على جواب خاطئ واحد. نحو 75% من المشاركين وافقوا الجماعة مرة على الأقل، منكرين ما رأته أعينهم، هربًا من الوقوف وحدهم.',
+        text: 'في تجارب سولومون آش في الخمسينيات، عُرضت على المشارك خطوط مختلفة الطول، وقدّم بقية الحاضرين بالتنسيق مع الباحث الإجابة الخاطئة نفسها في بعض الجولات. وافق نحو 75% من المشاركين الجماعة على تلك الإجابة مرة واحدة على الأقل (آش، «الآراء والضغط الاجتماعي»، 1955).',
       },
       {
         type: 'quote',

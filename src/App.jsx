@@ -7,6 +7,7 @@ import Articles from './pages/Articles'
 import ArticleDetail from './pages/ArticleDetail'
 import Contact from './pages/Contact'
 import { LanguageProvider } from './i18n'
+import { pagePaths } from './lib/site'
 
 function LocalizedSite({ lang }) {
   return (
@@ -16,10 +17,11 @@ function LocalizedSite({ lang }) {
         <main className="flex-grow">
           <Routes>
             <Route index element={<Home />} />
-            <Route path="about" element={<About />} />
-            <Route path="articles" element={<Articles />} />
-            <Route path="articles/:slug" element={<ArticleDetail />} />
-            <Route path="contact" element={<Contact />} />
+            <Route path={pagePaths.about.slice(1)} element={<About />} />
+            <Route path={pagePaths.articles.slice(1)} element={<Articles />} />
+            <Route path={pagePaths.videos.slice(1)} element={<Articles videoOnly />} />
+            <Route path={`${pagePaths.articles.slice(1)}/:slug`} element={<ArticleDetail />} />
+            <Route path={pagePaths.contact.slice(1)} element={<Contact />} />
           </Routes>
         </main>
         <Footer />

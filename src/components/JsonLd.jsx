@@ -1,8 +1,10 @@
+import { Helmet } from 'react-helmet-async'
+
 export default function JsonLd({ data }) {
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
+    <Helmet script={[{
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify(data).replaceAll('<', '\\u003c'),
+    }]} />
   )
 }

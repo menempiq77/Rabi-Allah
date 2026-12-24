@@ -4,6 +4,7 @@ const ar = {
     home: 'الرئيسية',
     about: 'من نحن',
     articles: 'المقالات',
+    videos: 'الفيديوهات',
     contact: 'اتصل بنا',
     watchYouTube: 'شاهد على يوتيوب',
     logoAlt: 'شعار ربي الله',
@@ -202,6 +203,14 @@ const ar = {
     watch: 'فيديو',
   },
   articleDetail: {
+    summary: 'الجواب المختصر',
+    contents: 'في هذه الصفحة',
+    fullText: 'اقرأ المقال كاملًا',
+    takeaways: 'أهم النقاط',
+    sources: 'المصادر',
+    related: 'اقرأ أيضًا: مقالات إسلامية ذات صلة',
+    subscribe: 'اشترك في قناة ربي الله على يوتيوب',
+    playVideo: 'تشغيل الفيديو: {title}',
     notFound: 'المقال غير موجود',
     backToArticles: 'رجوع إلى المقالات',
     allArticles: 'كل المقالات',
@@ -210,6 +219,10 @@ const ar = {
     switchToEnglish: 'English',
     watchVideo: 'شاهد الفيديو كامل على يوتيوب',
     faq: 'أسئلة شائعة',
+  },
+  videos: {
+    title: 'فيديوهات إسلامية',
+    description: 'شاهد تأملات في القرآن وعلم النفس الإسلامي والأحداث المعاصرة، واقرأ المقالات المصاحبة.',
   },
   social: {
     followFacebook: 'تابعنا على فيسبوك',

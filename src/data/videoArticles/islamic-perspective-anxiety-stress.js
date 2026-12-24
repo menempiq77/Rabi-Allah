@@ -29,12 +29,12 @@ export default {
     { type: 'h', text: 'Small dhikr, every day' },
     {
       type: 'p',
-      text: 'A few minutes of istighfar and salawat after Fajr, done daily, calm more than one long session once a month. The Prophet Muhammad (peace be upon him) said the most beloved deeds to Allah are the most consistent, even if small (Sahih al-Bukhari, 6465; Sahih Muslim, 783).',
+      text: 'Try a few minutes of istighfar and salawat after Fajr, done daily rather than all at once. The Prophet Muhammad (peace be upon him) said the most beloved deeds to Allah are the most consistent, even if small (Sahih al-Bukhari, 6465).',
     },
     { type: 'h', text: 'Name the worry, then hand it over' },
     {
       type: 'p',
-      text: 'Write the fear down. Ask: is there one action I can take today? Take it. Then make the Prophet’s dua seeking refuge in Allah from anxiety and grief, incapacity and laziness (Sahih al-Bukhari, 6369; Sahih Muslim, 2706) — and leave the outcome to Him.',
+      text: 'Write the fear down. Ask: is there one action I can take today? Take it. Then make the Prophet’s dua seeking refuge in Allah from anxiety and grief, incapacity and laziness (Sahih al-Bukhari, 6369) — and leave the outcome to Him.',
     },
     { type: 'h', text: 'Protect the basics' },
     { type: 'li', text: 'Sleep, movement, and daylight are means Allah placed in the world; use them.' },
@@ -84,12 +84,12 @@ export default {
       { type: 'h', text: 'ذكر صغير كل يوم' },
       {
         type: 'p',
-        text: 'دقائق من الاستغفار والصلاة على النبي صلى الله عليه وسلم بعد الفجر كل يوم أهدأ للنفس من جلسة طويلة مرة في الشهر؛ فأحب الأعمال إلى الله أدومها وإن قل (البخاري، 6465؛ مسلم، 783).',
+        text: 'جرّب دقائق من الاستغفار والصلاة على النبي صلى الله عليه وسلم بعد الفجر كل يوم؛ فأحب الأعمال إلى الله أدومها وإن قل (صحيح البخاري، 6465).',
       },
       { type: 'h', text: 'سمِّ همّك ثم سلّمه' },
       {
         type: 'p',
-        text: 'اكتب مخاوفك، واسأل: ما الخطوة الواحدة التي أستطيعها اليوم؟ خذها، ثم ادعُ بدعاء النبي صلى الله عليه وسلم مستعيذًا بالله من الهم والحزن والعجز والكسل (البخاري، 6369؛ مسلم، 2706)، واترك النتيجة لله.',
+        text: 'اكتب مخاوفك، واسأل: ما الخطوة الواحدة التي أستطيعها اليوم؟ خذها، ثم ادعُ بدعاء النبي صلى الله عليه وسلم مستعيذًا بالله من الهم والحزن والعجز والكسل (صحيح البخاري، 6369)، واترك النتيجة لله.',
       },
       { type: 'h', text: 'الدعاء والعلاج معًا' },
       {

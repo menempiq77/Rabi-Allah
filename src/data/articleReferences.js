@@ -1,0 +1,45 @@
+const referencesBySlug = {
+  'ai-thieves-stole-14-million-records': ['99:7–8'],
+  'are-there-mistakes-in-the-quran': ['17:88', '11:13', '2:23–24', '4:82', '15:9', '17:82'],
+  'disjointed-letters-of-the-quran': ['2:1–2', '17:88', '11:13', '2:23', 'bukhari:4981'],
+  'dont-abandon-the-quran': ['25:30', '2:78'],
+  'islamic-perspective-anxiety-stress': ['13:28', 'bukhari:6465', 'bukhari:6369'],
+  'pentagon-studied-skinwalker-ranch-jinn-islam': ['72:1–2', '49:6'],
+  'tafsir-bismillah-ar-rahman-ar-raheem': ['1:1', '7:156', '83:15', 'bukhari:52', 'bukhari:2363'],
+  'tafsir-ihdina-as-sirat-al-mustaqim': ['1:6', '18:10', '7:175', 'tirmidhi:2140', 'muslim:2725a', 'bukhari:3208'],
+  'tafsir-maliki-yawm-ad-din': ['1:4', '18:32–44', '99:7–8', 'bukhari:6416'],
+  'who-is-the-author-of-the-quran': ['2:23–24', '4:82', '35:6', '3:8'],
+  'your-friends-can-ruin-your-life-islam': [
+    '25:28–29', 'tirmidhi:2007', 'bukhari:5534', 'muslim:2628',
+    {
+      en: 'Solomon Asch, Opinions and Social Pressure (1955)',
+      ar: 'سولومون آش، الآراء والضغط الاجتماعي (1955)',
+      url: 'https://doi.org/10.1038/scientificamerican1155-31',
+    },
+  ],
+  'wife-responsibilities-in-islam': ['4:34', '30:21', 'bukhari:7257', 'bukhari:893'],
+  'husband-responsibilities-in-islam': ['4:34', '4:19', '66:6', '4:3', 'tirmidhi:3895', 'bukhari:5027', 'muslim:1468b'],
+  'responsibilities-of-a-ruler-in-islam': ['4:58', '22:41', '3:159', 'bukhari:893', 'bukhari:1423'],
+  'the-dangers-of-ramadan': ['2:183–184', 'bukhari:6', 'bukhari:1903', 'tirmidhi:2485', 'bukhari:1899'],
+  'hurricane-milton-islamic-reflection': ['17:59', '69:6–7', '15:83', '8:33', 'bukhari:3206', 'muslim:899b'],
+  'seeking-refuge-with-allah': ['16:98', '41:36', '23:97', '23:1–2', '35:6', '7:27'],
+  'time-a-precious-asset-of-life': ['30:54', '103:1–3', '18:107', '63:9–11', 'tirmidhi:2417', 'bukhari:6412'],
+  'mercy-of-the-prophet-in-the-mosque': ['bukhari:220', 'bukhari:6010', 'muslim:285'],
+  'the-power-of-dua': ['7:23', '21:87–88', 'tirmidhi:2139', 'tirmidhi:3505', 'bukhari:6306', 'bukhari:3231', 'bukhari:1145'],
+}
+
+const books = {
+  bukhari: { en: 'Sahih al-Bukhari', ar: 'صحيح البخاري' },
+  muslim: { en: 'Sahih Muslim', ar: 'صحيح مسلم' },
+  tirmidhi: { en: 'Jamiʿ at-Tirmidhi', ar: 'جامع الترمذي' },
+}
+
+export function articleReferences(slug, lang) {
+  return (referencesBySlug[slug] || []).map((reference) => {
+    if (typeof reference !== 'string') return { label: reference[lang], url: reference.url }
+    const [book, number] = reference.split(':')
+    return books[book]
+      ? { label: `${books[book][lang]} ${number}`, url: `https://sunnah.com/${reference}` }
+      : { label: `${lang === 'ar' ? 'القرآن' : 'Qur’an'} ${reference}`, url: `https://quran.com/${book}/${number.replace('–', '-')}` }
+  })
+}

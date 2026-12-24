@@ -5,6 +5,7 @@ import SocialLinks from '../components/SocialLinks'
 import { socialUrls } from '../data/socialLinks'
 import { asset } from '../lib/asset'
 import { localePath, useLang, useT } from '../i18n'
+import { pageUrl } from '../lib/site'
 
 export default function About() {
   const lang = useLang()
@@ -13,7 +14,7 @@ export default function About() {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
     name: t('about.seoTitle'),
-    url: 'https://menempiq77.github.io/Rabi-Allah/about',
+    url: pageUrl(localePath(lang, '/about')),
     mainEntity: {
       '@type': 'Organization',
       name: 'Rabi Allah',
@@ -29,10 +30,6 @@ export default function About() {
         keywords={t('about.seoKeywords')}
         path="/about"
         lang={lang}
-        alternates={[
-          { hrefLang: 'en', path: '/about' },
-          { hrefLang: 'ar', path: '/ar/about' },
-        ]}
       />
       <JsonLd data={aboutData} />
       <div className="relative overflow-hidden bg-primary-900 py-20 text-center text-white">
@@ -104,6 +101,9 @@ export default function About() {
                 <img
                   src={asset('/images/founder.jpg')}
                   alt={t('about.founderAlt')}
+                  width="474"
+                  height="635"
+                  loading="lazy"
                   className="relative w-full rounded-2xl object-cover shadow-xl"
                 />
               </div>

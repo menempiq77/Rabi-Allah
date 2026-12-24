@@ -6,30 +6,32 @@ import { articles } from '../data/articles'
 import { asset } from '../lib/asset'
 import { localizeArticle } from '../lib/article'
 import { localePath, useLang, useT } from '../i18n'
+import { imageUrl, pagePaths, pageUrl } from '../lib/site'
 
-export default function Articles() {
+export default function Articles({ videoOnly = false }) {
   const lang = useLang()
   const t = useT()
-  const isArabic = lang === 'ar'
-  const listedArticles = isArabic ? articles.filter((article) => article.ar) : articles
+  const path = videoOnly ? pagePaths.videos : pagePaths.articles
+  const listedArticles = articles.filter((article) =>
+    (lang !== 'ar' || article.ar) && (!videoOnly || article.video),
+  )
+  const title = videoOnly ? t('videos.title') : t('articles.heroTitle')
+  const description = videoOnly ? t('videos.description') : t('articles.heroDescription')
   const articlesData = {
     '@context': 'https://schema.org',
-    '@type': 'Blog',
-    name: t('articles.blogName'),
-    url: `https://menempiq77.github.io/Rabi-Allah${localePath(lang, '/articles')}`,
-    blogPost: listedArticles.map((article) => {
+    '@type': videoOnly ? 'CollectionPage' : 'Blog',
+    name: videoOnly ? title : t('articles.blogName'),
+    url: pageUrl(localePath(lang, path)),
+    inLanguage: lang,
+    blogPost: videoOnly ? undefined : listedArticles.map((article) => {
       const content = localizeArticle(article, lang)
       return {
         '@type': 'BlogPosting',
         headline: content.title,
         description: content.excerpt,
-        image: content.image
-          ? /^(https?:)?\/\//.test(content.image)
-            ? content.image
-            : `https://menempiq77.github.io/Rabi-Allah${content.image}`
-          : undefined,
+        image: imageUrl(content.image),
         inLanguage: lang,
-        url: `https://menempiq77.github.io/Rabi-Allah${localePath(lang, `/articles/${article.slug}`)}`,
+        url: pageUrl(localePath(lang, `/articles/${article.slug}`)),
         author: { '@type': 'Organization', name: 'Rabi Allah' },
         publisher: {
           '@type': 'Organization',
@@ -41,15 +43,11 @@ export default function Articles() {
   return (
     <>
       <SEO
-        title={t('articles.seoTitle')}
-        description={t('articles.seoDescription')}
-        keywords={t('articles.seoKeywords')}
-        path="/articles"
+        title={videoOnly ? title : t('articles.seoTitle')}
+        description={videoOnly ? description : t('articles.seoDescription')}
+        keywords={videoOnly ? undefined : t('articles.seoKeywords')}
+        path={path}
         lang={lang}
-        alternates={[
-          { hrefLang: 'en', path: '/articles' },
-          { hrefLang: 'ar', path: '/ar/articles' },
-        ]}
       />
       <JsonLd data={articlesData} />
       <div className="relative overflow-hidden py-24 text-center text-white">
@@ -61,9 +59,9 @@ export default function Articles() {
         <div className="absolute inset-0 bg-primary-950/90" />
         <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl font-serif">
-            {t('articles.heroTitle')}
+            {title}
           </h1>
-          <p className="mt-4 text-lg text-primary-100">{t('articles.heroDescription')}</p>
+          <p className="mt-4 text-lg text-primary-100">{description}</p>
         </div>
       </div>
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
@@ -80,6 +78,8 @@ export default function Articles() {
                   <img
                     src={asset(article.image)}
                     alt={content.title}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 flex items-center justify-center bg-primary-950/0 transition group-hover:bg-primary-950/30">

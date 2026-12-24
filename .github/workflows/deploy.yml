@@ -26,9 +26,9 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          VITE_BASE_PATH: /${{ github.event.repository.name }}/
-      - name: Add SPA fallback
-        run: cp dist/index.html dist/404.html
+          VITE_BASE_PATH: /Rabi-Allah/
+      - name: Check SPA fallback
+        run: test -s dist/404.html
       - uses: actions/configure-pages@v5
         with:
           enablement: true

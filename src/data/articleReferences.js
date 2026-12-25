@@ -3,6 +3,35 @@ const referencesBySlug = {
   'are-there-mistakes-in-the-quran': ['17:88', '11:13', '2:23–24', '4:82', '15:9', '17:82'],
   'disjointed-letters-of-the-quran': ['2:1–2', '17:88', '11:13', '2:23', 'bukhari:4981'],
   'dont-abandon-the-quran': ['25:30', '2:78'],
+  'gen-z-failure-cake-islam-you-are-not-a-failure': [
+    '39:15', '20:132', '17:23', '2:268', '2:45', '80:1–10',
+    'bukhari:6369', 'bukhari:6465', 'muslim:783b', 'bukhari:617', 'abudawud:595',
+    {
+      en: 'Rachel Hale, USA TODAY: Gen Z’s flop cakes (December 22, 2026)',
+      ar: 'راشيل هيل، يو إس إيه توداي: كيكة الإخفاق لدى الجيل زد (22 ديسمبر 2026)',
+      url: 'https://www.usatoday.com/story/life/culture/trends-viral/2026/12/22/gen-z-viral-flop-cakes/93336561007/',
+    },
+    {
+      en: 'Ibn Hisham, Al-Sirah al-Nabawiyyah: Amr ibn al-Jamuh at Uhud',
+      ar: 'ابن هشام، السيرة النبوية: مقتل عمرو بن الجموح في أُحد',
+      url: 'https://www.islamweb.net/ar/library/content/58/967/مقتل-عمرو-بن-الجموح',
+    },
+    {
+      en: 'Ma’arif al-Qur’an: Ibn Umm Maktum and Surah Abasa',
+      ar: 'معارف القرآن: ابن أم مكتوم ومطلع سورة عبس',
+      url: 'https://quran.com/abasa/1/tafsirs/en-tafsir-maarif-ul-quran',
+    },
+    {
+      en: 'Al-Dhahabi, Siyar A’lam al-Nubala: Ata ibn Abi Rabah',
+      ar: 'الذهبي، سير أعلام النبلاء: عطاء بن أبي رباح',
+      url: 'https://www.islamweb.net/ar/library/content/60/728/عطاء-بن-أبي-رباح',
+    },
+    {
+      en: 'Al-Dhahabi, Siyar A’lam al-Nubala: Urwah ibn al-Zubayr',
+      ar: 'الذهبي، سير أعلام النبلاء: عروة بن الزبير',
+      url: 'https://www.islamweb.net/ar/library/content/60/618/عروة',
+    },
+  ],
   'islamic-perspective-anxiety-stress': ['13:28', 'bukhari:6465', 'bukhari:6369'],
   'pentagon-studied-skinwalker-ranch-jinn-islam': ['72:1–2', '49:6'],
   'tafsir-bismillah-ar-rahman-ar-raheem': ['1:1', '7:156', '83:15', 'bukhari:52', 'bukhari:2363'],
@@ -37,6 +66,7 @@ const referencesBySlug = {
 }
 
 const books = {
+  abudawud: { en: 'Sunan Abi Dawud', ar: 'سنن أبي داود' },
   bukhari: { en: 'Sahih al-Bukhari', ar: 'صحيح البخاري' },
   muslim: { en: 'Sahih Muslim', ar: 'صحيح مسلم' },
   tirmidhi: { en: 'Jamiʿ at-Tirmidhi', ar: 'جامع الترمذي' },

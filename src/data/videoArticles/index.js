@@ -9,10 +9,12 @@ import aiThieves from './ai-thieves-stole-14-million-records'
 import friendsRuinYourLife from './your-friends-can-ruin-your-life-islam'
 import pentagonSkinwalker from './pentagon-studied-skinwalker-ranch-jinn-islam'
 import anxietyStress from './islamic-perspective-anxiety-stress'
+import whyOneBadWord from './why-one-bad-word-lives-in-your-head-for-years'
 
 // Articles built from the Rabi Allah YouTube videos. Each entry carries the
 // English content plus an `ar` counterpart rendered on the /ar/articles routes.
 export const videoArticles = [
+  whyOneBadWord,
   aiThieves,
   friendsRuinYourLife,
   pentagonSkinwalker,

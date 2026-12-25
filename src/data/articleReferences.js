@@ -9,6 +9,14 @@ const referencesBySlug = {
   'tafsir-ihdina-as-sirat-al-mustaqim': ['1:6', '18:10', '7:175', 'tirmidhi:2140', 'muslim:2725a', 'bukhari:3208'],
   'tafsir-maliki-yawm-ad-din': ['1:4', '18:32–44', '99:7–8', 'bukhari:6416'],
   'who-is-the-author-of-the-quran': ['2:23–24', '4:82', '35:6', '3:8'],
+  'why-one-bad-word-lives-in-your-head-for-years': [
+    '17:53', '17:70', '14:24', '15:97', 'bukhari:6018', 'muslim:47a', 'bukhari:2989', 'muslim:1009',
+    {
+      en: 'Baumeister, Bratslavsky, Finkenauer & Vohs, Bad Is Stronger Than Good (2001), Review of General Psychology 5(4), 323–370',
+      ar: 'باوميستر وبراتسلافسكي وفينكينور وفوس، أثر السيئ أقوى من أثر الجيد (2001)، Review of General Psychology، 5(4)، 323–370',
+      url: 'https://doi.org/10.1037/1089-2680.5.4.323',
+    },
+  ],
   'your-friends-can-ruin-your-life-islam': [
     '25:28–29', 'tirmidhi:2007', 'bukhari:5534', 'muslim:2628',
     {

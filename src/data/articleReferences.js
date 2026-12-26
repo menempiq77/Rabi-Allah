@@ -1,6 +1,14 @@
 const referencesBySlug = {
   'ai-thieves-stole-14-million-records': ['99:7–8'],
   'are-there-mistakes-in-the-quran': ['17:88', '11:13', '2:23–24', '4:82', '15:9', '17:82'],
+  'caretakers-of-creation-islam-factory-farming-mercy-to-animals': [
+    '6:165', '2:168', '5:88', '30:41', 'muslim:1955a', 'bukhari:3318', 'muslim:2242a', 'bukhari:2363', 'muslim:2244',
+    { en: 'Source video: Breaking the Desire of Eating, Part 1', ar: 'الفيديو المرجعي: كسر شهوة الطعام، الجزء الأول', url: 'https://youtu.be/RBq1XSiZimw' },
+    { en: 'EFSA: Welfare of laying hens', ar: 'الهيئة الأوروبية لسلامة الأغذية: رعاية الدجاج البيّاض', url: 'https://www.efsa.europa.eu/en/plain-language-summary/welfare-laying-hens' },
+    { en: 'EFSA: Slaughter of animals — poultry', ar: 'الهيئة الأوروبية لسلامة الأغذية: ذبح الدواجن', url: 'https://www.efsa.europa.eu/en/efsajournal/pub/5849' },
+    { en: 'A note on the disputed grain story attributed to Umar ibn Abd al-Aziz (Arabic)', ar: 'حول قصة نثر القمح على رؤوس الجبال المنسوبة إلى عمر بن عبد العزيز', url: 'https://sunna.info/Lessons/islam_17923.html' },
+    { en: 'Journal18: Like Hearts of Birds — Ottoman Avian Microarchitecture', ar: 'دورية Journal18: عمارة مساكن الطيور في العهد العثماني', url: 'https://www.journal18.org/issue11/like-hearts-of-birds-ottoman-avian-microarchitecture-in-the-eighteenth-century/' },
+  ],
   'disjointed-letters-of-the-quran': ['2:1–2', '17:88', '11:13', '2:23', 'bukhari:4981'],
   'dont-abandon-the-quran': ['25:30', '2:78'],
   'four-women-swords-slipper-islam-courage': [

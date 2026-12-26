@@ -1,6 +1,7 @@
 import { useParams, Link, Navigate } from 'react-router-dom'
 import SEO from '../components/SEO'
 import JsonLd from '../components/JsonLd'
+import SocialLinks from '../components/SocialLinks'
 import YouTubeFacade from '../components/YouTubeFacade'
 import { ArrowLeft, Youtube } from 'lucide-react'
 import { articles } from '../data/articles'
@@ -94,7 +95,7 @@ export default function ArticleDetail() {
         '@type': 'VideoObject',
         name: content.title,
         description: content.answer || content.excerpt,
-        thumbnailUrl: `https://i.ytimg.com/vi/${article.video}/hqdefault.jpg`,
+        thumbnailUrl: imageUrl(article.videoPoster) || `https://i.ytimg.com/vi/${article.video}/hqdefault.jpg`,
         uploadDate: article.videoUploadDate,
         duration: durationToIso8601(article.videoDuration),
         embedUrl: `https://www.youtube-nocookie.com/embed/${article.video}`,
@@ -190,9 +191,10 @@ export default function ArticleDetail() {
               video={article.video}
               title={content.title}
               playLabel={t('articleDetail.playVideo', { title: content.title })}
+              poster={article.videoPoster && asset(article.videoPoster)}
             />
             <a
-              href={`https://www.youtube.com/watch?v=${article.video}`}
+              href={article.videoUrl || `https://www.youtube.com/watch?v=${article.video}`}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-flex font-semibold text-primary-700 hover:underline"
@@ -293,6 +295,12 @@ export default function ArticleDetail() {
               })}
             </ul>
           </nav>
+        )}
+        {article.socialLinkIds?.length > 0 && (
+          <section className="mt-12 border-t border-slate-200 pt-8">
+            <h2 className="text-2xl font-bold text-slate-900">{t('footer.followUs')}</h2>
+            <SocialLinks ids={article.socialLinkIds} className="mt-4" />
+          </section>
         )}
         <div className="mt-12 flex flex-wrap gap-4 border-t border-slate-200 pt-8">
           <a href="https://www.youtube.com/@AllahuRabi?sub_confirmation=1" className="btn-primary" target="_blank" rel="noopener noreferrer">

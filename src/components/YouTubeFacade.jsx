@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Play } from 'lucide-react'
 
-export default function YouTubeFacade({ video, title, playLabel }) {
+export default function YouTubeFacade({ video, title, playLabel, poster }) {
   const [playing, setPlaying] = useState(false)
   return (
     <div className="relative aspect-video overflow-hidden rounded-2xl bg-primary-950">
@@ -22,7 +22,7 @@ export default function YouTubeFacade({ video, title, playLabel }) {
           className="group absolute inset-0 grid h-full w-full place-items-center focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-gold-300"
         >
           <img
-            src={`https://i.ytimg.com/vi/${video}/hqdefault.jpg`}
+            src={poster || `https://i.ytimg.com/vi/${video}/hqdefault.jpg`}
             width="480"
             height="360"
             alt=""

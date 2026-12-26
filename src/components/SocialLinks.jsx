@@ -1,9 +1,10 @@
 import { socialLinks } from '../data/socialLinks'
 
-export default function SocialLinks({ className = '' }) {
+export default function SocialLinks({ className = '', ids }) {
+  const links = ids ? socialLinks.filter(({ id }) => ids.includes(id)) : socialLinks
   return (
     <ul className={`flex flex-wrap gap-2 ${className}`}>
-      {socialLinks.map(({ id, label, handle, url }) => (
+      {links.map(({ id, label, handle, url }) => (
         <li key={id}>
           <a
             href={url}

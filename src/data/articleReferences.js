@@ -3,6 +3,29 @@ const referencesBySlug = {
   'are-there-mistakes-in-the-quran': ['17:88', '11:13', '2:23–24', '4:82', '15:9', '17:82'],
   'disjointed-letters-of-the-quran': ['2:1–2', '17:88', '11:13', '2:23', 'bukhari:4981'],
   'dont-abandon-the-quran': ['25:30', '2:78'],
+  'four-women-swords-slipper-islam-courage': [
+    '4:75', 'muslim:49a',
+    {
+      en: 'NDTV, Swords Vs Slippers: Women Take On Armed Men In Bhopal (December 25, 2026)',
+      ar: 'إن دي تي في، تقرير عن واقعة بوبال (25 ديسمبر 2026)',
+      url: 'https://www.ndtv.com/bhopal-news/swords-vs-slippers-women-take-on-armed-men-in-bhopal-video-goes-viral-12511588',
+    },
+    {
+      en: 'Darley & Latané, Bystander Intervention in Emergencies: Diffusion of Responsibility (1968)',
+      ar: 'دارلي ولاتانيه، تدخّل المتفرّجين في الطوارئ: توزّع المسؤولية (1968)',
+      url: 'https://doi.org/10.1037/h0025589',
+    },
+    {
+      en: 'Ibn Sa’d, Al-Tabaqat al-Kubra: Umm Umarah (reports from al-Waqidi)',
+      ar: 'ابن سعد، الطبقات الكبرى: أم عمارة (روايات عن الواقدي)',
+      url: 'https://www.ihyaussunnah.co.uk/kutub/tabaqat-ibn-sad/1575',
+    },
+    {
+      en: 'University of Sheffield, History Matters: The Begams’ Bhopal',
+      ar: 'جامعة شيفيلد، مشروع «التاريخ مهم»: حاكمات بوبال',
+      url: 'https://historymatters.sites.sheffield.ac.uk/blog-archive/2020/empowering-women-through-history-the-begams-bhopal',
+    },
+  ],
   'gen-z-failure-cake-islam-you-are-not-a-failure': [
     '39:15', '20:132', '17:23', '2:268', '2:45', '80:1–10',
     'bukhari:6369', 'bukhari:6465', 'muslim:783b', 'bukhari:617', 'abudawud:595',

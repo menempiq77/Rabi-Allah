@@ -11,10 +11,12 @@ import pentagonSkinwalker from './pentagon-studied-skinwalker-ranch-jinn-islam'
 import anxietyStress from './islamic-perspective-anxiety-stress'
 import whyOneBadWord from './why-one-bad-word-lives-in-your-head-for-years'
 import genZFailureCake from './gen-z-failure-cake-islam-you-are-not-a-failure'
+import fourWomenCourage from './four-women-swords-slipper-islam-courage'
 
 // Articles built from the Rabi Allah YouTube videos. Each entry carries the
 // English content plus an `ar` counterpart rendered on the /ar/articles routes.
 export const videoArticles = [
+  fourWomenCourage,
   genZFailureCake,
   whyOneBadWord,
   aiThieves,

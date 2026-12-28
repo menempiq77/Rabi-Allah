@@ -9,6 +9,16 @@ const referencesBySlug = {
     { en: 'A note on the disputed grain story attributed to Umar ibn Abd al-Aziz (Arabic)', ar: 'حول قصة نثر القمح على رؤوس الجبال المنسوبة إلى عمر بن عبد العزيز', url: 'https://sunna.info/Lessons/islam_17923.html' },
     { en: 'Journal18: Like Hearts of Birds — Ottoman Avian Microarchitecture', ar: 'دورية Journal18: عمارة مساكن الطيور في العهد العثماني', url: 'https://www.journal18.org/issue11/like-hearts-of-birds-ottoman-avian-microarchitecture-in-the-eighteenth-century/' },
   ],
+  'china-wants-taiwan-america-cant-let-go': [
+    '30:2–4',
+    { en: 'Ibn Kathir’s Tafsir: Surah Ar-Rum', ar: 'تفسير ابن كثير: سورة الروم', url: 'https://quran.com/ar-rum/2/tafsirs/en-tafisr-ibn-kathir' },
+    { en: 'Britannica: Heraclius and the Persian war', ar: 'بريتانيكا: هرقل وحرب الفرس', url: 'https://www.britannica.com/biography/Heraclius-Byzantine-emperor' },
+    { en: 'Congressional Research Service: Taiwan’s semiconductor industry', ar: 'خدمة أبحاث الكونغرس: صناعة أشباه الموصلات في تايوان', url: 'https://www.congress.gov/crs_external_products/IG/HTML/IG10073.html' },
+    { en: 'Congressional Research Service: U.S. export controls and China', ar: 'خدمة أبحاث الكونغرس: ضوابط التصدير الأمريكية والصين', url: 'https://www.congress.gov/crs-product/R48642' },
+    { en: 'Congressional Research Service: Taiwan’s defence and security', ar: 'خدمة أبحاث الكونغرس: قضايا الدفاع والأمن في تايوان', url: 'https://www.congress.gov/crs-product/IF12481' },
+    { en: 'Axios: White House warning over the chip bill (December 27, 2026)', ar: 'أكسيوس: تحذير البيت الأبيض بشأن تشريع الرقائق (27 ديسمبر 2026)', url: 'https://www.axios.com/2026/12/27/trump-china-taiwan-invasion' },
+    { en: 'Associated Press: The latest chip export bill', ar: 'أسوشيتد برس: تشريع تصدير الرقائق الجديد', url: 'https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d' },
+  ],
   'disjointed-letters-of-the-quran': ['2:1–2', '17:88', '11:13', '2:23', 'bukhari:4981'],
   'dont-abandon-the-quran': ['25:30', '2:78'],
   'four-women-swords-slipper-islam-courage': [

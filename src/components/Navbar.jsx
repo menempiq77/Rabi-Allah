@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, Youtube } from 'lucide-react'
 import { asset } from '../lib/asset'
+import { articleTopicPath, useArticleCategory } from '../lib/articleTopics'
 import { localePath, useLang, useT } from '../i18n'
 
 const navLinks = [
@@ -17,8 +18,12 @@ export default function Navbar() {
   const location = useLocation()
   const lang = useLang()
   const t = useT()
-  const switchPath = localePath(lang === 'ar' ? 'en' : 'ar', location.pathname)
+  const category = useArticleCategory()
+  const otherLang = lang === 'ar' ? 'en' : 'ar'
   const currentPath = localePath(lang, location.pathname)
+  const switchTarget = category && currentPath === articleTopicPath(lang)
+    ? articleTopicPath(otherLang, category)
+    : localePath(otherLang, location.pathname)
 
   return (
     <nav className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
@@ -53,7 +58,7 @@ export default function Navbar() {
               )
             })}
             <Link
-              to={switchPath}
+              to={switchTarget}
               className="text-sm font-semibold text-primary-700 transition hover:text-primary-900"
             >
               {t(lang === 'ar' ? 'nav.switchToEnglish' : 'nav.switchToArabic')}
@@ -94,7 +99,7 @@ export default function Navbar() {
               )
             })}
             <Link
-              to={switchPath}
+              to={switchTarget}
               onClick={() => setIsOpen(false)}
               className="block rounded-md px-3 py-2 text-base font-medium text-primary-700 hover:bg-primary-50"
             >

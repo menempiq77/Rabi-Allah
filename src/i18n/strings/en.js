@@ -48,7 +48,20 @@ const en = {
       stories: 'Stories & News',
     },
   },
+  topics: {
+    navigation: 'Browse articles by topic',
+    all: 'All articles',
+    news: 'News',
+    psychology: 'Islamic Psychology',
+    quran: 'Qur’an',
+    character: 'Character & Behavior',
+    stories: 'Stories & History',
+    viewAll: 'View all in {topic}',
+  },
   home: {
+    leadStory: 'Lead story',
+    latestStories: 'Latest stories',
+    readingTime: '{minutes} min read',
     seoTitle: 'Islamic Psychology, Qur’an Articles & Videos',
     seoDescription:
       'Rabi Allah: Islamic psychology, Qur’an reflection, Muslim mental health, self-discipline, stories and Islamic news reflections — articles and videos in English and Arabic.',

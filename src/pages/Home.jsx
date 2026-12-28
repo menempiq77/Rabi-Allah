@@ -1,21 +1,54 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, CheckCircle } from 'lucide-react'
-import Hero from '../components/Hero'
 import SEO from '../components/SEO'
 import JsonLd from '../components/JsonLd'
 import SocialLinks from '../components/SocialLinks'
+import TopicTabs from '../components/TopicTabs'
 import { socialUrls } from '../data/socialLinks'
 import { articles } from '../data/articles'
 import { asset } from '../lib/asset'
 import { localizeArticle } from '../lib/article'
+import { articleTopicPath, articleTopics, matchesArticleTopic } from '../lib/articleTopics'
 import { localePath, useLang, useT } from '../i18n'
 import { imageUrl, pageUrl } from '../lib/site'
+
+function storyPath(lang, slug) {
+  return localePath(lang, `/articles/${slug}`)
+}
+
+function StoryImage({ article, lead = false }) {
+  return (
+    <img
+      src={asset(article.image)}
+      alt=""
+      loading={lead ? 'eager' : 'lazy'}
+      fetchpriority={lead ? 'high' : undefined}
+      decoding="async"
+      width="640"
+      height="360"
+      className="aspect-video w-full rounded-md bg-primary-100 object-cover"
+    />
+  )
+}
 
 export default function Home() {
   const lang = useLang()
   const t = useT()
-  const isArabic = lang === 'ar'
-  const latest = (isArabic ? articles.filter((article) => article.ar) : articles).slice(0, 6)
+  const stories = articles.filter((article) => lang !== 'ar' || article.ar)
+    .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+  const [featured, ...latest] = stories.slice(0, 6).map((article) => localizeArticle(article, lang))
+  const used = new Set([featured, ...latest].filter(Boolean).map(({ slug }) => slug))
+  const sections = articleTopics.map((topic) => {
+    const entries = stories.filter((article) => !used.has(article.slug) && matchesArticleTopic(article, topic)).slice(0, 3)
+    entries.forEach(({ slug }) => used.add(slug))
+    return { topic, entries }
+  }).filter(({ entries }) => entries.length)
+  const topics = articleTopics.filter((topic) => stories.some((article) => matchesArticleTopic(article, topic)))
+  const formattedDate = featured?.date && new Intl.DateTimeFormat(lang === 'ar' ? 'ar' : 'en-GB', {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  }).format(new Date(featured.date))
+  const wordCount = featured?.blocks?.reduce((count, { text }) => count + text.trim().split(/\s+/).length, 0)
+  const readingTime = wordCount && new Intl.NumberFormat(lang).format(Math.ceil(wordCount / 200))
+
   const organizationData = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -45,158 +78,90 @@ export default function Home() {
       />
       <JsonLd data={organizationData} />
       <JsonLd data={websiteData} />
-      <Hero />
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
-          <div>
-            <h2 className="section-title">{t('home.welcomeTitle')}</h2>
-            {t('home.welcomeParagraphs').map((paragraph) => (
-              <p key={paragraph} className="mt-6 text-lg leading-relaxed text-slate-600">
-                {paragraph}
-              </p>
-            ))}
-            <div className="mt-8 flex flex-wrap gap-4">
-              {t('home.tags').map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full bg-primary-50 px-4 py-2 text-sm font-medium text-primary-800"
-                >
-                  <CheckCircle className="mr-1 inline h-4 w-4" />
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="relative">
-            <img
-              src={asset('/images/welcome-quran.jpg')}
-              alt={t('home.imageAlt')}
-              loading="lazy"
-              className="aspect-square w-full rounded-2xl object-cover shadow-2xl"
-            />
-          </div>
-        </div>
-      </section>
-      <section className="bg-white py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-12 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-wider text-primary-700">
-                {t('home.articlesVideos')}
-              </p>
-              <h2 className="section-title mt-2">{t('home.latestTitle')}</h2>
-              <p className="section-subtitle">{t('home.latestDescription')}</p>
-            </div>
-            <Link to={localePath(lang, '/articles')} className="btn-primary">
-              {t('home.viewAllArticles')}
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
-          </div>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {latest.map((article) => {
-              const content = localizeArticle(article, lang)
-              return (
-                <Link
-                  key={article.slug}
-                  to={localePath(lang, `/articles/${article.slug}`)}
-                  className="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-lg transition hover:shadow-xl"
-                >
-                  <div className="relative h-48 overflow-hidden">
-                    <img
-                      src={asset(article.image)}
-                      alt={content.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    />
+      <div className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
+          <TopicTabs topics={topics} />
+          {featured ? (
+            <div className="grid gap-5 pt-4 md:grid-cols-3 md:gap-6 md:pt-6 lg:gap-8">
+              <article aria-labelledby="lead-headline" className="min-w-0 md:col-span-2">
+                <Link to={storyPath(lang, featured.slug)} className="group grid grid-cols-[minmax(0,1fr)_32%] items-start gap-3 sm:block">
+                  <div className="col-start-2 row-start-1 sm:mb-2">
+                    <StoryImage article={featured} lead />
                   </div>
-                  <div className="p-6">
-                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary-700">
-                      {content.category && <span>{content.category}</span>}
-                      {content.video && (
-                        <span className="rounded-full bg-gold-100 px-2 py-1 text-gold-800">
-                          {t('home.watch')}
-                        </span>
-                      )}
+                  <div className="col-start-1 row-start-1">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold">
+                      <span className="rounded bg-primary-100 px-2 py-1 text-primary-900">{t('home.leadStory')}</span>
+                      {featured.category && <span className="text-primary-800">{featured.category}</span>}
                     </div>
-                    <h3 className="mt-2 text-lg font-bold text-slate-900 transition group-hover:text-primary-700">
-                      {content.title}
-                    </h3>
-                    <p className="mt-3 line-clamp-3 text-sm text-slate-600">{content.excerpt}</p>
-                    <p className="mt-4 text-sm font-semibold text-primary-700">
-                      {t('home.readMore')}
-                    </p>
+                    <h1 id="lead-headline" className="mt-1.5 text-2xl leading-tight text-slate-950 group-hover:text-primary-800 sm:text-3xl lg:text-4xl">
+                      {featured.title}
+                    </h1>
                   </div>
                 </Link>
-              )
-            })}
-          </div>
+                <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-slate-700 sm:text-base">{featured.excerpt}</p>
+                <p className="mt-2 flex flex-wrap items-center gap-x-2 text-xs text-slate-600">
+                  {formattedDate && <time dateTime={featured.date}>{formattedDate}</time>}
+                  {formattedDate && readingTime ? <span aria-hidden="true">·</span> : null}
+                  {readingTime ? <span>{t('home.readingTime', { minutes: readingTime })}</span> : null}
+                </p>
+              </article>
+              {latest.length > 0 && (
+                <section aria-labelledby="latest-stories" className="min-w-0 md:border-s md:border-slate-200 md:ps-6 lg:ps-8">
+                  <div className="flex items-baseline justify-between gap-3 border-t-2 border-primary-800 pt-2">
+                    <h2 id="latest-stories" className="text-lg text-slate-950 sm:text-2xl">{t('home.latestStories')}</h2>
+                    <Link to={articleTopicPath(lang)} className="shrink-0 text-xs font-semibold text-primary-800 hover:underline">
+                      {t('topics.all')}
+                    </Link>
+                  </div>
+                  <ul className="mt-1 divide-y divide-slate-200">
+                    {latest.map((article) => (
+                      <li key={article.slug}>
+                        <Link to={storyPath(lang, article.slug)} className="group block py-2.5 md:py-3">
+                          {article.category && <span className="block text-xs font-semibold leading-tight text-primary-800">{article.category}</span>}
+                          <h3 className="mt-0.5 text-sm font-bold leading-snug text-slate-950 group-hover:text-primary-800 sm:text-base lg:text-lg">
+                            {article.title}
+                          </h3>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </div>
+          ) : <h1 className="mt-5 text-3xl">{t('nav.siteName')}</h1>}
+          {sections.map(({ topic, entries }) => {
+            const title = t(`topics.${topic.id}`)
+            return (
+              <section key={topic.id} aria-labelledby={`desk-${topic.id}`} className="mt-8 border-t-2 border-primary-800 pt-3 sm:mt-10">
+                <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h2 id={`desk-${topic.id}`} className="text-2xl text-slate-950">{title}</h2>
+                  <Link to={articleTopicPath(lang, topic.id)} className="text-sm font-semibold text-primary-800 hover:underline">
+                    {t('topics.viewAll', { topic: title })}
+                  </Link>
+                </div>
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {entries.map((article) => {
+                    const content = localizeArticle(article, lang)
+                    return (
+                      <article key={article.slug}>
+                        <Link to={storyPath(lang, article.slug)} className="group block">
+                          <StoryImage article={content} />
+                          <h3 className="mt-2 text-lg leading-snug text-slate-950 group-hover:text-primary-800">{content.title}</h3>
+                        </Link>
+                        <p className="mt-1 line-clamp-2 text-sm leading-snug text-slate-700">{content.excerpt}</p>
+                      </article>
+                    )
+                  })}
+                </div>
+              </section>
+            )
+          })}
+          <section aria-labelledby="home-follow" className="mt-8 border-t border-slate-200 pt-4 sm:mt-10">
+            <h2 id="home-follow" className="text-lg text-slate-950">{t('footer.followUs')}</h2>
+            <SocialLinks className="mt-2" />
+          </section>
         </div>
-      </section>
-      <section className="py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <p className="text-sm font-semibold uppercase tracking-wider text-primary-700">
-              {t('home.categoriesEyebrow')}
-            </p>
-            <h2 className="section-title mt-2">{t('home.categoriesTitle')}</h2>
-          </div>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {t('home.categories').map((category) => (
-              <Link
-                key={category.title}
-                to={localePath(lang, '/articles')}
-                className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition hover:shadow-lg"
-              >
-                <h3 className="text-lg font-bold text-slate-900">{category.title}</h3>
-                <p className="mt-2 text-slate-600">{category.description}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="bg-primary-900 py-20 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <p className="text-sm font-semibold uppercase tracking-wider text-gold-300">
-              {t('home.whyEyebrow')}
-            </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl font-serif">
-              {t('home.whyTitle')}
-            </h2>
-          </div>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {t('home.features').map((feature) => (
-              <div
-                key={feature.title}
-                className="rounded-xl border border-white/10 bg-white/10 p-6 backdrop-blur-sm"
-              >
-                <h3 className="text-lg font-bold">{feature.title}</h3>
-                <p className="mt-2 text-primary-100">{feature.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="bg-white py-16">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="section-title">{isArabic ? 'تابع ربي الله في كل مكان' : 'Follow Rabi Allah Everywhere'}</h2>
-          <p className="section-subtitle mt-3">
-            {isArabic
-              ? 'فيديوهات ومقاطع ومقالات وإجابات جديدة كل أسبوع — اختر منصتك المفضلة.'
-              : 'New videos, clips, articles and answers every week — pick your favourite platform.'}
-          </p>
-          <SocialLinks className="mt-8 justify-center" />
-        </div>
-      </section>
-      <section className="bg-slate-900 py-16 text-center text-white">
-        <div className="mx-auto max-w-3xl px-4">
-          <blockquote className="text-xl font-serif italic leading-relaxed">
-            {t('home.quote')}
-          </blockquote>
-          <p className="mt-4 text-gold-300">{t('home.quoteAttribution')}</p>
-        </div>
-      </section>
+      </div>
     </>
   )
 }

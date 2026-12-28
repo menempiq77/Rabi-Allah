@@ -2,20 +2,26 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import SEO from '../components/SEO'
 import JsonLd from '../components/JsonLd'
+import TopicTabs from '../components/TopicTabs'
 import { articles } from '../data/articles'
 import { asset } from '../lib/asset'
 import { localizeArticle } from '../lib/article'
+import { articleTopics, matchesArticleTopic, useArticleCategory } from '../lib/articleTopics'
 import { localePath, useLang, useT } from '../i18n'
 import { imageUrl, pagePaths, pageUrl } from '../lib/site'
 
 export default function Articles({ videoOnly = false }) {
   const lang = useLang()
   const t = useT()
+  const category = useArticleCategory()
   const path = videoOnly ? pagePaths.videos : pagePaths.articles
-  const listedArticles = articles.filter((article) =>
-    (lang !== 'ar' || article.ar) && (!videoOnly || article.video),
-  )
-  const title = videoOnly ? t('videos.title') : t('articles.heroTitle')
+  const localized = articles.filter((article) => lang !== 'ar' || article.ar)
+  const topics = videoOnly ? [] : articleTopics.filter((topic) => localized.some((article) => matchesArticleTopic(article, topic)))
+  const activeTopic = topics.find(({ id }) => id === category)
+  const listedArticles = localized.filter((article) => videoOnly
+    ? article.video
+    : !activeTopic || matchesArticleTopic(article, activeTopic))
+  const title = videoOnly ? t('videos.title') : activeTopic ? t(`topics.${activeTopic.id}`) : t('topics.all')
   const description = videoOnly ? t('videos.description') : t('articles.heroDescription')
   const articlesData = {
     '@context': 'https://schema.org',
@@ -50,21 +56,27 @@ export default function Articles({ videoOnly = false }) {
         lang={lang}
       />
       <JsonLd data={articlesData} />
-      <div className="relative overflow-hidden py-24 text-center text-white">
-        <img
-          src={asset('/images/al-azhar.jpg')}
-          alt={t('articles.imageAlt')}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-primary-950/90" />
-        <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl font-serif">
-            {title}
-          </h1>
-          <p className="mt-4 text-lg text-primary-100">{description}</p>
+      {videoOnly && (
+        <div className="relative overflow-hidden py-24 text-center text-white">
+          <img
+            src={asset('/images/al-azhar.jpg')}
+            alt={t('articles.imageAlt')}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-primary-950/90" />
+          <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl font-serif">{title}</h1>
+            <p className="mt-4 text-lg text-primary-100">{description}</p>
+          </div>
         </div>
-      </div>
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+      )}
+      <section className={`mx-auto px-4 sm:px-6 lg:px-8 ${videoOnly ? 'max-w-6xl py-20' : 'max-w-7xl pb-12'}`}>
+        {!videoOnly && (
+          <>
+            <TopicTabs topics={topics} current={activeTopic?.id || 'all'} />
+            <h1 className="mb-5 mt-4 text-3xl text-slate-950 sm:text-4xl">{title}</h1>
+          </>
+        )}
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {listedArticles.map((article) => {
             const content = localizeArticle(article, lang)
@@ -74,7 +86,7 @@ export default function Articles({ videoOnly = false }) {
                 to={localePath(lang, `/articles/${article.slug}`)}
                 className="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-lg transition hover:shadow-xl"
               >
-                <div className="relative h-48 overflow-hidden">
+                  <div className={`relative overflow-hidden ${videoOnly ? 'h-48' : 'aspect-video'}`}>
                   <img
                     src={asset(article.image)}
                     alt={content.title}

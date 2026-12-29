@@ -47,6 +47,9 @@ const ar = {
       stories: 'قصص وأخبار',
     },
   },
+  site: {
+    viewCount: 'المشاهدات: {count}',
+  },
   topics: {
     navigation: 'تصفّح المقالات حسب الموضوع',
     all: 'كل المقالات',

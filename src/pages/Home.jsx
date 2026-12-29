@@ -3,6 +3,7 @@ import SEO from '../components/SEO'
 import JsonLd from '../components/JsonLd'
 import SocialLinks from '../components/SocialLinks'
 import TopicTabs from '../components/TopicTabs'
+import ViewCount from '../components/ViewCount'
 import { socialUrls } from '../data/socialLinks'
 import { articles } from '../data/articles'
 import { asset } from '../lib/asset'
@@ -99,11 +100,12 @@ export default function Home() {
                   </div>
                 </Link>
                 <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-slate-700 sm:text-base">{featured.excerpt}</p>
-                <p className="mt-2 flex flex-wrap items-center gap-x-2 text-xs text-slate-600">
+                <div className="mt-2 flex items-center gap-x-2 text-xs text-slate-600">
                   {formattedDate && <time dateTime={featured.date}>{formattedDate}</time>}
                   {formattedDate && readingTime ? <span aria-hidden="true">·</span> : null}
                   {readingTime ? <span>{t('home.readingTime', { minutes: readingTime })}</span> : null}
-                </p>
+                  <ViewCount slug={featured.slug} />
+                </div>
               </article>
               {latest.length > 0 && (
                 <section aria-labelledby="latest-stories" className="min-w-0 md:border-s md:border-slate-200 md:ps-6 lg:ps-8">
@@ -117,7 +119,10 @@ export default function Home() {
                     {latest.map((article) => (
                       <li key={article.slug}>
                         <Link to={storyPath(lang, article.slug)} className="group block py-2.5 md:py-3">
-                          {article.category && <span className="block text-xs font-semibold leading-tight text-primary-800">{article.category}</span>}
+                          <div className="flex items-center justify-between gap-2">
+                            {article.category && <span className="text-xs font-semibold leading-tight text-primary-800">{article.category}</span>}
+                            <ViewCount slug={article.slug} />
+                          </div>
                           <h3 className="mt-0.5 text-sm font-bold leading-snug text-slate-950 group-hover:text-primary-800 sm:text-base lg:text-lg">
                             {article.title}
                           </h3>
@@ -148,7 +153,10 @@ export default function Home() {
                           <StoryImage article={content} />
                           <h3 className="mt-2 text-lg leading-snug text-slate-950 group-hover:text-primary-800">{content.title}</h3>
                         </Link>
-                        <p className="mt-1 line-clamp-2 text-sm leading-snug text-slate-700">{content.excerpt}</p>
+                        <div className="mt-1 flex items-start gap-2">
+                          <p className="min-w-0 flex-1 line-clamp-2 text-sm leading-snug text-slate-700">{content.excerpt}</p>
+                          <ViewCount slug={article.slug} />
+                        </div>
                       </article>
                     )
                   })}

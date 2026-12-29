@@ -2,6 +2,7 @@ import { useParams, Link, Navigate } from 'react-router-dom'
 import SEO from '../components/SEO'
 import JsonLd from '../components/JsonLd'
 import SocialLinks from '../components/SocialLinks'
+import ViewCount from '../components/ViewCount'
 import YouTubeFacade from '../components/YouTubeFacade'
 import { ArrowLeft, Youtube } from 'lucide-react'
 import { articles } from '../data/articles'
@@ -175,11 +176,14 @@ export default function ArticleDetail() {
             {t(isArabic ? 'articleDetail.switchToEnglish' : 'articleDetail.switchToArabic')}
           </Link>
         )}
-        {formattedDate && (
-          <time dateTime={article.date} className="mb-4 block text-sm font-semibold text-primary-700">
-            {formattedDate}
-          </time>
-        )}
+        <div className="mb-4 flex items-center gap-3">
+          {formattedDate && (
+            <time dateTime={article.date} className="text-sm font-semibold text-primary-700">
+              {formattedDate}
+            </time>
+          )}
+          <ViewCount slug={article.slug} />
+        </div>
         <section className="rounded-xl border border-primary-200 bg-primary-50 p-5">
           <h2 className="text-sm font-bold text-primary-900">{t('articleDetail.summary')}</h2>
           <p className="mt-2 text-lg leading-relaxed text-slate-800">{content.answer || content.excerpt}</p>

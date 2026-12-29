@@ -48,6 +48,9 @@ const en = {
       stories: 'Stories & News',
     },
   },
+  site: {
+    viewCount: 'Views: {count}',
+  },
   topics: {
     navigation: 'Browse articles by topic',
     all: 'All articles',

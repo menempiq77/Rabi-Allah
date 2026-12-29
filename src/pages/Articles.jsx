@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import SEO from '../components/SEO'
 import JsonLd from '../components/JsonLd'
 import TopicTabs from '../components/TopicTabs'
+import ViewCount from '../components/ViewCount'
 import { articles } from '../data/articles'
 import { asset } from '../lib/asset'
 import { localizeArticle } from '../lib/article'
@@ -103,12 +104,15 @@ export default function Articles({ videoOnly = false }) {
                 </div>
                 <div className="p-6">
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary-700">
-                    {content.category && <span>{content.category}</span>}
-                    {content.video && (
-                      <span className="rounded-full bg-gold-100 px-2 py-1 text-gold-800">
-                        {t('articles.watch')}
-                      </span>
-                    )}
+                    <span className="flex flex-1 flex-wrap items-center gap-2">
+                      {content.category && <span>{content.category}</span>}
+                      {content.video && (
+                        <span className="rounded-full bg-gold-100 px-2 py-1 text-gold-800">
+                          {t('articles.watch')}
+                        </span>
+                      )}
+                    </span>
+                    <ViewCount slug={article.slug} />
                   </div>
                   <h2 className="text-lg font-bold text-slate-900 transition group-hover:text-primary-700">
                     {content.title}

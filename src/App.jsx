@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router-dom'
+import AnalyticsTracker from './components/AnalyticsTracker'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -32,10 +33,13 @@ function LocalizedSite({ lang }) {
 
 function App() {
   return (
-    <Routes>
-      <Route path="/ar/*" element={<LocalizedSite lang="ar" />} />
-      <Route path="/*" element={<LocalizedSite lang="en" />} />
-    </Routes>
+    <>
+      <AnalyticsTracker />
+      <Routes>
+        <Route path="/ar/*" element={<LocalizedSite lang="ar" />} />
+        <Route path="/*" element={<LocalizedSite lang="en" />} />
+      </Routes>
+    </>
   )
 }
 

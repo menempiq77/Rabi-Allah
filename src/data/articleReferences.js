@@ -1,4 +1,12 @@
 const referencesBySlug = {
+  'who-is-feeding-your-childs-mind-at-midnight': [
+    { en: 'Adriana Retyte: Prevention of Future Deaths report', ar: 'أدريانا ريتيتي: تقرير الوقاية من الوفيات المستقبلية', url: 'https://www.judiciary.uk/prevention-of-future-death-reports/adriana-retyte-prevention-of-future-deaths-report/' },
+    { en: 'Molly Russell: coroner’s report and inquest conclusion', ar: 'مولي راسل: تقرير محقّق الوفيات وخلاصة التحقيق', url: 'https://www.judiciary.uk/prevention-of-future-death-reports/molly-russell-prevention-of-future-deaths-report/' },
+    { en: 'BBC News: evidence heard at the Molly Russell inquest', ar: 'بي بي سي: إفادات قُدّمت في التحقيق في وفاة مولي راسل', url: 'https://www.bbc.com/news/uk-england-london-63034300' },
+    '2:268', '4:29–30', '31:13–19', '39:53', '66:6',
+    'bukhari:893', 'bukhari:5778', 'bukhari:6369', 'muslim:109a', 'muslim:2594a',
+    { en: 'Samaritans: free support on 116 123', ar: 'ساماريتانز: دعم مجاني على الرقم 116 123', url: 'https://www.samaritans.org/' },
+  ],
   'ai-thieves-stole-14-million-records': ['99:7–8'],
   'are-there-mistakes-in-the-quran': ['17:88', '11:13', '2:23–24', '4:82', '15:9', '17:82'],
   'caretakers-of-creation-islam-factory-farming-mercy-to-animals': [

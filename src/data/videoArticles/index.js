@@ -14,10 +14,12 @@ import genZFailureCake from './gen-z-failure-cake-islam-you-are-not-a-failure'
 import fourWomenCourage from './four-women-swords-slipper-islam-courage'
 import caretakersOfCreation from './caretakers-of-creation-islam-factory-farming-mercy-to-animals'
 import taiwanChipWar from './china-wants-taiwan-america-cant-let-go'
+import childOnlineSafety from './who-is-feeding-your-childs-mind-at-midnight'
 
 // Articles built from the Rabi Allah YouTube videos. Each entry carries the
 // English content plus an `ar` counterpart rendered on the /ar/articles routes.
 export const videoArticles = [
+  childOnlineSafety,
   taiwanChipWar,
   caretakersOfCreation,
   fourWomenCourage,

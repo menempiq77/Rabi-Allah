@@ -184,6 +184,18 @@ export default function ArticleDetail() {
           )}
           <ViewCount slug={article.slug} />
         </div>
+        {content.support && (
+          <aside aria-labelledby="article-support" className="mb-4 rounded-xl border border-primary-300 bg-white p-5">
+            <h2 id="article-support" className="font-bold text-primary-900">{content.support.title}</h2>
+            <p className="mt-2 leading-relaxed text-slate-800">
+              {content.support.helpline}{' '}
+              <a href="tel:116123" className="font-bold text-primary-800 underline" dir="ltr">116 123</a>
+              {' — '}{content.support.availability}{' '}
+              <a href="https://www.samaritans.org/" className="text-primary-800 underline" dir="ltr">samaritans.org</a>.
+            </p>
+            <p className="mt-2 leading-relaxed text-slate-800">{content.support.guidance}</p>
+          </aside>
+        )}
         <section className="rounded-xl border border-primary-200 bg-primary-50 p-5">
           <h2 className="text-sm font-bold text-primary-900">{t('articleDetail.summary')}</h2>
           <p className="mt-2 text-lg leading-relaxed text-slate-800">{content.answer || content.excerpt}</p>

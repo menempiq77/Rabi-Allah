@@ -86,6 +86,14 @@ const referencesBySlug = {
   'tafsir-bismillah-ar-rahman-ar-raheem': ['1:1', '7:156', '83:15', 'bukhari:52', 'bukhari:2363'],
   'tafsir-ihdina-as-sirat-al-mustaqim': ['1:6', '18:10', '7:175', 'tirmidhi:2140', 'muslim:2725a', 'bukhari:3208'],
   'tafsir-maliki-yawm-ad-din': ['1:4', '18:32–44', '99:7–8', 'bukhari:6416'],
+  'trump-strikes-cuba-empire-declining': [
+    '3:140', '28:4', '42:42',
+    { en: 'Ibn Kathir’s Tafsir: the context of Uhud', ar: 'تفسير ابن كثير: سياق غزوة أُحد', url: 'https://quran.com/ali-imran/140/tafsirs/en-tafisr-ibn-kathir' },
+    { en: 'Rabi Allah: original video', ar: 'ربي الله: الفيديو الأصلي', url: 'https://youtu.be/cDx27nIDTFA' },
+    { en: 'Associated Press: U.S. and Cuban statements on the strikes', ar: 'أسوشيتد برس: التصريحات الأمريكية والكوبية بشأن الضربات', url: 'https://apnews.com/article/us-cuba-strikes-trump-weapons-criticism-6abbc8ff56392875063e3f21aeb073dd' },
+    { en: 'Associated Press: fuel shortages and power cuts in Cuba', ar: 'أسوشيتد برس: نقص الوقود وانقطاعات الكهرباء في كوبا', url: 'https://apnews.com/article/cuba-blockade-sanctions-shortages-4f2d3f28c89754a9a7797e67504491fb' },
+    { en: 'White House: proposed fiscal year 2027 defense funding', ar: 'البيت الأبيض: التمويل الدفاعي المقترح للسنة المالية 2027', url: 'https://www.whitehouse.gov/wp-content/uploads/2026/04/rebuilding-our-military-fact-sheet.pdf' },
+  ],
   'who-is-the-author-of-the-quran': ['2:23–24', '4:82', '35:6', '3:8'],
   'why-does-prayer-feel-so-heavy': ['abudawud:4985', 'nasai:3939', '2:45', '20:14', '13:28'],
   'why-one-bad-word-lives-in-your-head-for-years': [

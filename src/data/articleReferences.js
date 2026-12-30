@@ -87,6 +87,7 @@ const referencesBySlug = {
   'tafsir-ihdina-as-sirat-al-mustaqim': ['1:6', '18:10', '7:175', 'tirmidhi:2140', 'muslim:2725a', 'bukhari:3208'],
   'tafsir-maliki-yawm-ad-din': ['1:4', '18:32–44', '99:7–8', 'bukhari:6416'],
   'who-is-the-author-of-the-quran': ['2:23–24', '4:82', '35:6', '3:8'],
+  'why-does-prayer-feel-so-heavy': ['abudawud:4985', 'nasai:3939', '2:45', '20:14', '13:28'],
   'why-one-bad-word-lives-in-your-head-for-years': [
     '17:53', '17:70', '14:24', '15:97', 'bukhari:6018', 'muslim:47a', 'bukhari:2989', 'muslim:1009',
     {
@@ -118,6 +119,7 @@ const books = {
   abudawud: { en: 'Sunan Abi Dawud', ar: 'سنن أبي داود' },
   bukhari: { en: 'Sahih al-Bukhari', ar: 'صحيح البخاري' },
   muslim: { en: 'Sahih Muslim', ar: 'صحيح مسلم' },
+  nasai: { en: 'Sunan an-Nasa’i', ar: 'سنن النسائي' },
   tirmidhi: { en: 'Jamiʿ at-Tirmidhi', ar: 'جامع الترمذي' },
 }
 

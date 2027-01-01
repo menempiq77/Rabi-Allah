@@ -86,6 +86,12 @@ const referencesBySlug = {
   'tafsir-bismillah-ar-rahman-ar-raheem': ['1:1', '7:156', '83:15', 'bukhari:52', 'bukhari:2363'],
   'tafsir-ihdina-as-sirat-al-mustaqim': ['1:6', '18:10', '7:175', 'tirmidhi:2140', 'muslim:2725a', 'bukhari:3208'],
   'tafsir-maliki-yawm-ad-din': ['1:4', '18:32–44', '99:7–8', 'bukhari:6416'],
+  'too-old-to-live-japan-elderly-islam-dignity': [
+    '17:23', '17:70',
+    { en: 'Rabi Allah: original video', ar: 'ربي الله: الفيديو الأصلي', url: 'https://youtu.be/HWClpBgRKLk' },
+    { en: 'Statistics Bureau of Japan: older population estimates (September 2026)', ar: 'مكتب الإحصاء الياباني: تقديرات عدد كبار السن (سبتمبر 2026)', url: 'https://www.stat.go.jp/data/topics/pdf/topics149.pdf' },
+    { en: 'Science Council of Japan: end-of-life care and euthanasia', ar: 'مجلس العلوم الياباني: الرعاية في نهاية الحياة والقتل الرحيم', url: 'https://www.scj.go.jp/ja/info/kohyo/pdf2/kohyo-26-k260928.pdf' },
+  ],
   'trump-strikes-cuba-empire-declining': [
     '3:140', '28:4', '42:42',
     { en: 'Ibn Kathir’s Tafsir: the context of Uhud', ar: 'تفسير ابن كثير: سياق غزوة أُحد', url: 'https://quran.com/ali-imran/140/tafsirs/en-tafisr-ibn-kathir' },
